@@ -10,22 +10,22 @@ Object = "{0D452EE1-E08F-101A-852E-02608C4D0BB4}#2.0#0"; "FM20.DLL"
 Begin VB.Form Par7MyData 
    BackColor       =   &H00C0E0FF&
    Caption         =   "MyData"
-   ClientHeight    =   12525
+   ClientHeight    =   14565
    ClientLeft      =   60
    ClientTop       =   405
-   ClientWidth     =   22350
+   ClientWidth     =   24825
    LinkTopic       =   "Form2"
    MDIChild        =   -1  'True
-   ScaleHeight     =   12525
-   ScaleWidth      =   22350
+   ScaleHeight     =   14565
+   ScaleWidth      =   24825
    Visible         =   0   'False
    WindowState     =   2  'Maximized
    Begin VB.CommandButton cmdSkroutz 
       Caption         =   "skroutz"
       Height          =   360
-      Left            =   15360
+      Left            =   14880
       TabIndex        =   73
-      Top             =   10320
+      Top             =   10800
       Width           =   990
    End
    Begin VB.CommandButton PL8_4 
@@ -234,8 +234,8 @@ Begin VB.Form Par7MyData
       Left            =   0
       TabIndex        =   45
       Top             =   0
-      Width           =   22350
-      _ExtentX        =   39423
+      Width           =   24825
+      _ExtentX        =   43789
       _ExtentY        =   1799
       ButtonWidth     =   3016
       ButtonHeight    =   1640
@@ -368,9 +368,9 @@ Begin VB.Form Par7MyData
    Begin VB.CommandButton TESTXARAL 
       Caption         =   "MAZIKES AKYROSEIS DOKTIMCANC"
       Height          =   375
-      Left            =   13200
+      Left            =   8880
       TabIndex        =   38
-      Top             =   9120
+      Top             =   9240
       Width           =   3735
    End
    Begin VB.CommandButton RESEND_CANCEL 
@@ -832,7 +832,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   307363841
+      Format          =   308412417
       CurrentDate     =   36494
    End
    Begin MSComCtl2.DTPicker APO 
@@ -844,7 +844,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   307363841
+      Format          =   308412417
       CurrentDate     =   36494
    End
    Begin TrueOleDBGrid80.TDBGrid TDBGrid2 
@@ -4753,7 +4753,7 @@ Private Sub cmdKOYKAKH_Click()
     sql = sql + "  dbo.TIM AS T ON G.ID_NUM = T.ID_NUM INNER JOIN "
     sql = sql + "  dbo.EID AS E ON G.KODE = E.KOD INNER JOIN "
     sql = sql + "  dbo.PARASTAT AS R ON LEFT(G.ATIM, 1) = R.EIDOS "
-    sql = sql + "where R.MYEID='1.1' AND E.PROM LIKE '%ÊÏÕÊÁ%' AND G.HME>='" + Format(apo.Value, "MM/dd/yyyy") + "' AND G.HME<='" + Format(eos.Value, "MM/dd/yyyy") + "'"
+    sql = sql + "where (R.MYEID='1.1' OR R.MYEID='10.1' OR R.MYEID='10.2') AND E.PROM LIKE '%ÊÏÕÊÁ%' AND G.HME>='" + Format(apo.Value, "MM/dd/yyyy") + "' AND G.HME<='" + Format(eos.Value, "MM/dd/yyyy") + "'"
 
     Dim Reqpos As WinHttp.WinHttpRequest
 
