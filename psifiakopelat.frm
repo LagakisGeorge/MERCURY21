@@ -268,7 +268,7 @@ Begin VB.Form psifiakopelat
          _ExtentX        =   3836
          _ExtentY        =   503
          _Version        =   393216
-         Format          =   316538881
+         Format          =   423559169
          CurrentDate     =   45743
       End
       Begin VB.Label Label1 
@@ -5538,3 +5538,22 @@ cmdClearFilter_Click_Err:
 
 End Sub
 
+'This will remove control characters (below CHR(32))
+
+Function CleanString(strBefore As String) As String
+  CleanString = ""
+  Dim strAfter As String
+  Dim intAscii As Integer
+  Dim strTest As String
+  Dim dblX As Double
+  Dim dblLen As Double
+  intLen = Len(strBefore)
+  For dblX = 1 To dblLen
+    strTest = mID(strBefore, dblX, 1)
+    If Asc(strTest) < 32 Then
+      strTest = " "
+    End If
+    strAfter = strAfter & strTest
+  Next dblX
+  CleanString = strAfter
+End Function
