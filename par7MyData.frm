@@ -832,7 +832,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   308412417
+      Format          =   291962881
       CurrentDate     =   36494
    End
    Begin MSComCtl2.DTPicker APO 
@@ -844,7 +844,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   308412417
+      Format          =   291962881
       CurrentDate     =   36494
    End
    Begin TrueOleDBGrid80.TDBGrid TDBGrid2 
@@ -1201,7 +1201,6 @@ Begin VB.Form Par7MyData
       _ExtentX        =   21458
       _ExtentY        =   1720
       _Version        =   393217
-      Enabled         =   -1  'True
       TextRTF         =   $"par7MyData.frx":005E
    End
    Begin MSComctlLib.ImageList ImageList1 
@@ -15966,9 +15965,9 @@ Function CLearstring(m_Ïnoma As String)
     m_Ïnoma = Replace(m_Ïnoma, """", "`")
     m_Ïnoma = Replace(m_Ïnoma, "\", "/")
     
-    m_Ïnoma = CleanString(m_Ïnoma)
-   ' m_onoma = Replace(m_onoma, Chr(13), "")
-   ' m_onoma = Replace(m_onoma, Chr(10), "")
+   ' m_Ïnoma = CleanString(m_Ïnoma)
+    m_onoma = Replace(m_onoma, Chr(13), "")
+    m_onoma = Replace(m_onoma, Chr(10), "")
      
      
      
