@@ -1,5 +1,5 @@
 VERSION 5.00
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
 Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
 Object = "{00025600-0000-0000-C000-000000000046}#4.6#0"; "crystl32.ocx"
 Object = "{562E3E04-2C31-4ECE-83F4-4017EEE51D40}#8.0#0"; "todg8.ocx"
@@ -936,7 +936,20 @@ Private Sub CMPUpdateMon_Click()
   
      ANS = MsgBox("хекеис та паяапамы ма пяостехоум стгм киста тым ломадым(ха кеипоум ломо та UBL)", vbYesNo)
      If ANS = vbYes Then
-         Gdb.Execute "INSERT INTO PINAKES(TYPOS,N1,PERIGRAFH) select 2 AS SS,count(*) as N1,MON from EID  WHERE MON NOT IN (SELECT PERIGRAFH FROM PINAKES WHERE TYPOS=2) GROUP BY MON"
+         Dim ni, nn As Integer
+         ni = GGET_NVALUE("select max (AYJON) from PINAKES WHERE TYPOS=2")
+         
+         Dim RR As New ADODB.Recordset
+         RR.Open "SELECT COUNT(*) AS NN, MON from EID  WHERE MON NOT IN (SELECT PERIGRAFH FROM PINAKES WHERE TYPOS=2) GROUP BY MON", Gdb, adOpenDynamic, adLockOptimistic
+         nn = ni
+         Do While Not RR.EOF
+           nn = nn + 1
+          Gdb.Execute "INSERT INTO PINAKES(AYJON,TYPOS,N1,PERIGRAFH) VALUES( " + str(nn) + ", 2 ,  " + str(RR(0)) + ",'" + RR(1) + "')"
+          'Gdb.Execute "INSERT INTO PINAKES(TYPOS,N1,PERIGRAFH) select 2 AS SS,count(*) as N1,MON from EID  WHERE MON NOT IN (SELECT PERIGRAFH FROM PINAKES WHERE TYPOS=2) GROUP BY MON"
+          RR.MoveNext
+        Loop
+        RR.Close
+        
      End If
   End If
   

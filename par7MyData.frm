@@ -10,16 +10,24 @@ Object = "{0D452EE1-E08F-101A-852E-02608C4D0BB4}#2.0#0"; "FM20.DLL"
 Begin VB.Form Par7MyData 
    BackColor       =   &H00C0E0FF&
    Caption         =   "MyData"
-   ClientHeight    =   12516
+   ClientHeight    =   12525
    ClientLeft      =   60
-   ClientTop       =   408
-   ClientWidth     =   22944
+   ClientTop       =   405
+   ClientWidth     =   22950
    LinkTopic       =   "Form2"
    MDIChild        =   -1  'True
-   ScaleHeight     =   12516
-   ScaleWidth      =   22944
+   ScaleHeight     =   12525
+   ScaleWidth      =   22950
    Visible         =   0   'False
    WindowState     =   2  'Maximized
+   Begin VB.CommandButton CheckParox 
+      Caption         =   "ÂÎÂ„˜ÔÚ –·ÒÔ˜Ôı"
+      Height          =   360
+      Left            =   6720
+      TabIndex        =   74
+      Top             =   9240
+      Width           =   1830
+   End
    Begin VB.CommandButton cmdSkroutz 
       Caption         =   "skroutz"
       Height          =   360
@@ -79,8 +87,8 @@ Begin VB.Form Par7MyData
    Begin Crystal.CrystalReport CrystalReport1 
       Left            =   19920
       Top             =   10560
-      _ExtentX        =   593
-      _ExtentY        =   593
+      _ExtentX        =   741
+      _ExtentY        =   741
       _Version        =   262150
    End
    Begin VB.CommandButton Command13 
@@ -230,15 +238,15 @@ Begin VB.Form Par7MyData
    End
    Begin MSComctlLib.Toolbar Toolbar1 
       Align           =   1  'Align Top
-      Height          =   876
+      Height          =   1020
       Left            =   0
       TabIndex        =   45
       Top             =   0
-      Width           =   22944
-      _ExtentX        =   40471
-      _ExtentY        =   1545
-      ButtonWidth     =   2985
-      ButtonHeight    =   1418
+      Width           =   22950
+      _ExtentX        =   40481
+      _ExtentY        =   1799
+      ButtonWidth     =   3016
+      ButtonHeight    =   1640
       AllowCustomize  =   0   'False
       Appearance      =   1
       ImageList       =   "ImageList1"
@@ -366,8 +374,8 @@ Begin VB.Form Par7MyData
       Width           =   135
    End
    Begin VB.CommandButton TESTXARAL 
-      Caption         =   "MAZIKES AKYROSEIS DOKTIMCANC"
-      Height          =   375
+      Caption         =   "MAZIKE” AKY—Ÿ”EI” DOKTIMCANC"
+      Height          =   360
       Left            =   8880
       TabIndex        =   38
       Top             =   9240
@@ -563,8 +571,8 @@ Begin VB.Form Par7MyData
       Top             =   11280
       Visible         =   0   'False
       Width           =   1815
-      _ExtentX        =   3196
-      _ExtentY        =   868
+      _ExtentX        =   3201
+      _ExtentY        =   873
       ConnectMode     =   0
       CursorLocation  =   3
       IsolationLevel  =   -1
@@ -595,7 +603,7 @@ Begin VB.Form Par7MyData
       Caption         =   "Adodc1"
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "MS Sans Serif"
-         Size            =   7.8
+         Size            =   8.25
          Charset         =   161
          Weight          =   400
          Underline       =   0   'False
@@ -611,8 +619,8 @@ Begin VB.Form Par7MyData
       TabIndex        =   12
       Top             =   1185
       Width           =   12135
-      _ExtentX        =   21400
-      _ExtentY        =   6160
+      _ExtentX        =   21405
+      _ExtentY        =   6165
       _LayoutType     =   0
       _RowHeight      =   -2147483647
       _WasPersistedAsPixels=   0
@@ -626,7 +634,7 @@ Begin VB.Form Par7MyData
       Columns(1)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
       Columns.Count   =   2
       Splits(0)._UserFlags=   0
-      Splits(0).RecordSelectorWidth=   995
+      Splits(0).RecordSelectorWidth=   1005
       Splits(0)._SavedRecordSelectors=   0   'False
       Splits(0).DividerColor=   15790320
       Splits(0).SpringMode=   0   'False
@@ -634,17 +642,17 @@ Begin VB.Form Par7MyData
       Splits(0)._ColumnProps(0)=   "Columns.Count=2"
       Splits(0)._ColumnProps(1)=   "Column(0).Width=2752"
       Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
-      Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2667"
+      Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2672"
       Splits(0)._ColumnProps(4)=   "Column(0).Order=1"
       Splits(0)._ColumnProps(5)=   "Column(1).Width=2752"
       Splits(0)._ColumnProps(6)=   "Column(1).DividerColor=0"
-      Splits(0)._ColumnProps(7)=   "Column(1)._WidthInPix=2667"
+      Splits(0)._ColumnProps(7)=   "Column(1)._WidthInPix=2672"
       Splits(0)._ColumnProps(8)=   "Column(1).Order=2"
       Splits.Count    =   1
       PrintInfos(0)._StateFlags=   3
       PrintInfos(0).Name=   "piInternal 0"
-      PrintInfos(0).PageHeaderFont=   "Size=7.8,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
-      PrintInfos(0).PageFooterFont=   "Size=7.8,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
+      PrintInfos(0).PageHeaderFont=   "Size=8.25,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
+      PrintInfos(0).PageFooterFont=   "Size=8.25,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
       PrintInfos(0).PageHeaderHeight=   0
       PrintInfos(0).PageFooterHeight=   0
       PrintInfos.Count=   1
@@ -777,7 +785,7 @@ Begin VB.Form Par7MyData
       Width           =   3495
    End
    Begin VB.ListBox List1 
-      Height          =   240
+      Height          =   255
       Left            =   120
       TabIndex        =   6
       Top             =   6240
@@ -829,10 +837,10 @@ Begin VB.Form Par7MyData
       TabIndex        =   0
       Top             =   1185
       Width           =   1695
-      _ExtentX        =   2985
-      _ExtentY        =   656
+      _ExtentX        =   2990
+      _ExtentY        =   661
       _Version        =   393216
-      Format          =   494993409
+      Format          =   498860033
       CurrentDate     =   36494
    End
    Begin MSComCtl2.DTPicker APO 
@@ -841,10 +849,10 @@ Begin VB.Form Par7MyData
       TabIndex        =   1
       Top             =   1185
       Width           =   1695
-      _ExtentX        =   2985
-      _ExtentY        =   656
+      _ExtentX        =   2990
+      _ExtentY        =   661
       _Version        =   393216
-      Format          =   494993409
+      Format          =   498860033
       CurrentDate     =   36494
    End
    Begin TrueOleDBGrid80.TDBGrid TDBGrid2 
@@ -854,8 +862,8 @@ Begin VB.Form Par7MyData
       TabIndex        =   13
       Top             =   5040
       Width           =   12135
-      _ExtentX        =   21400
-      _ExtentY        =   5525
+      _ExtentX        =   21405
+      _ExtentY        =   5530
       _LayoutType     =   0
       _RowHeight      =   -2147483647
       _WasPersistedAsPixels=   0
@@ -869,7 +877,7 @@ Begin VB.Form Par7MyData
       Columns(1)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
       Columns.Count   =   2
       Splits(0)._UserFlags=   0
-      Splits(0).RecordSelectorWidth=   995
+      Splits(0).RecordSelectorWidth=   1005
       Splits(0)._SavedRecordSelectors=   0   'False
       Splits(0).Caption=   "À…”‘¡ ‘…ÃœÀœ√«»≈Õ‘ŸÕ ”≈ ≈Ã¡”"
       Splits(0).DividerColor=   15790320
@@ -878,17 +886,17 @@ Begin VB.Form Par7MyData
       Splits(0)._ColumnProps(0)=   "Columns.Count=2"
       Splits(0)._ColumnProps(1)=   "Column(0).Width=2752"
       Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
-      Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2667"
+      Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2672"
       Splits(0)._ColumnProps(4)=   "Column(0).Order=1"
       Splits(0)._ColumnProps(5)=   "Column(1).Width=2752"
       Splits(0)._ColumnProps(6)=   "Column(1).DividerColor=0"
-      Splits(0)._ColumnProps(7)=   "Column(1)._WidthInPix=2667"
+      Splits(0)._ColumnProps(7)=   "Column(1)._WidthInPix=2672"
       Splits(0)._ColumnProps(8)=   "Column(1).Order=2"
       Splits.Count    =   1
       PrintInfos(0)._StateFlags=   3
       PrintInfos(0).Name=   "piInternal 0"
-      PrintInfos(0).PageHeaderFont=   "Size=7.8,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
-      PrintInfos(0).PageFooterFont=   "Size=7.8,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
+      PrintInfos(0).PageHeaderFont=   "Size=8.25,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
+      PrintInfos(0).PageFooterFont=   "Size=8.25,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
       PrintInfos(0).PageHeaderHeight=   0
       PrintInfos(0).PageFooterHeight=   0
       PrintInfos.Count=   1
@@ -977,8 +985,8 @@ Begin VB.Form Par7MyData
       Top             =   10440
       Visible         =   0   'False
       Width           =   1815
-      _ExtentX        =   3196
-      _ExtentY        =   868
+      _ExtentX        =   3201
+      _ExtentY        =   873
       ConnectMode     =   0
       CursorLocation  =   3
       IsolationLevel  =   -1
@@ -1009,7 +1017,7 @@ Begin VB.Form Par7MyData
       Caption         =   "Adodc2"
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "MS Sans Serif"
-         Size            =   7.8
+         Size            =   8.25
          Charset         =   161
          Weight          =   400
          Underline       =   0   'False
@@ -1024,8 +1032,8 @@ Begin VB.Form Par7MyData
       Top             =   11400
       Visible         =   0   'False
       Width           =   1815
-      _ExtentX        =   3196
-      _ExtentY        =   868
+      _ExtentX        =   3201
+      _ExtentY        =   873
       ConnectMode     =   0
       CursorLocation  =   3
       IsolationLevel  =   -1
@@ -1056,7 +1064,7 @@ Begin VB.Form Par7MyData
       Caption         =   "AdoSYN"
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "MS Sans Serif"
-         Size            =   7.8
+         Size            =   8.25
          Charset         =   161
          Weight          =   400
          Underline       =   0   'False
@@ -1072,8 +1080,8 @@ Begin VB.Form Par7MyData
       TabIndex        =   30
       Top             =   1185
       Width           =   9735
-      _ExtentX        =   17166
-      _ExtentY        =   5990
+      _ExtentX        =   17171
+      _ExtentY        =   5980
       _LayoutType     =   0
       _RowHeight      =   -2147483647
       _WasPersistedAsPixels=   0
@@ -1087,7 +1095,7 @@ Begin VB.Form Par7MyData
       Columns(1)._PropDict=   "_MaxComboItems,516,2;_VlistStyle,514,3"
       Columns.Count   =   2
       Splits(0)._UserFlags=   0
-      Splits(0).RecordSelectorWidth=   995
+      Splits(0).RecordSelectorWidth=   1005
       Splits(0)._SavedRecordSelectors=   0   'False
       Splits(0).DividerColor=   15790320
       Splits(0).SpringMode=   0   'False
@@ -1095,19 +1103,19 @@ Begin VB.Form Par7MyData
       Splits(0)._ColumnProps(0)=   "Columns.Count=2"
       Splits(0)._ColumnProps(1)=   "Column(0).Width=2752"
       Splits(0)._ColumnProps(2)=   "Column(0).DividerColor=0"
-      Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2667"
+      Splits(0)._ColumnProps(3)=   "Column(0)._WidthInPix=2672"
       Splits(0)._ColumnProps(4)=   "Column(0)._ColStyle=196612"
       Splits(0)._ColumnProps(5)=   "Column(0).Order=1"
       Splits(0)._ColumnProps(6)=   "Column(1).Width=2752"
       Splits(0)._ColumnProps(7)=   "Column(1).DividerColor=0"
-      Splits(0)._ColumnProps(8)=   "Column(1)._WidthInPix=2667"
+      Splits(0)._ColumnProps(8)=   "Column(1)._WidthInPix=2672"
       Splits(0)._ColumnProps(9)=   "Column(1)._ColStyle=196612"
       Splits(0)._ColumnProps(10)=   "Column(1).Order=2"
       Splits.Count    =   1
       PrintInfos(0)._StateFlags=   3
       PrintInfos(0).Name=   "piInternal 0"
-      PrintInfos(0).PageHeaderFont=   "Size=7.8,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
-      PrintInfos(0).PageFooterFont=   "Size=7.8,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
+      PrintInfos(0).PageHeaderFont=   "Size=8.25,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
+      PrintInfos(0).PageFooterFont=   "Size=8.25,Charset=161,Weight=400,Underline=0,Italic=0,Strikethrough=0,Name=MS Sans Serif"
       PrintInfos(0).PageHeaderHeight=   0
       PrintInfos(0).PageFooterHeight=   0
       PrintInfos.Count=   1
@@ -1198,16 +1206,17 @@ Begin VB.Form Par7MyData
       TabIndex        =   40
       Top             =   8160
       Width           =   12165
-      _ExtentX        =   21463
-      _ExtentY        =   1715
+      _ExtentX        =   21458
+      _ExtentY        =   1720
       _Version        =   393217
+      Enabled         =   -1  'True
       TextRTF         =   $"par7MyData.frx":005E
    End
    Begin MSComctlLib.ImageList ImageList1 
       Left            =   16800
       Top             =   9600
-      _ExtentX        =   974
-      _ExtentY        =   974
+      _ExtentX        =   979
+      _ExtentY        =   979
       BackColor       =   -2147483643
       ImageWidth      =   40
       ImageHeight     =   40
@@ -1350,8 +1359,8 @@ Begin VB.Form Par7MyData
    Begin ComctlLib.ImageList ImageList11 
       Left            =   18600
       Top             =   9960
-      _ExtentX        =   995
-      _ExtentY        =   995
+      _ExtentX        =   1005
+      _ExtentY        =   1005
       BackColor       =   -2147483643
       ImageWidth      =   32
       ImageHeight     =   32
@@ -2209,6 +2218,73 @@ Private Sub Check1_Click()
 100     If Check1.Value = vbChecked Then
 102         ektos.Value = vbUnchecked
         End If
+
+End Sub
+
+Private Sub CheckParox_Click()
+
+        Dim c As String
+
+        If F_dokimi = 3 Then
+            ' makeJsonClass
+            CreateSimSign
+           
+            ' c = getBratToken()
+        Else
+100         c = getToken()
+
+        End If
+      
+102     MsgBox c
+
+ F_PAROCHOS = Val(FINDPARAMETROI(1, "PAR7MYDATA", "f_parochos", "0", "0=MyData 1=–·ÒÔ˜ÔÚ"))
+ If F_PAROCHOS = 1 Then
+     MsgBox "ÂÈÌ·È „ıÒÈÛÏÂÌÔ ÛÂ ·ÒÔ˜Ô"
+ Else
+     MsgBox "!!!!!!!!!!!!!!! –ÒÔÛÔ˜Á ‰ÂÌ ÂÈÌ·È „ıÒÈÛÏÂÌÔ ÛÂ ·ÒÔ˜Ô"
+ 
+ End If
+ 
+If Len(Dir("c:\bin\adomercnew.exe", vbNormal)) > 10 Then
+     MsgBox "≈√ ¡‘¡”‘¡»« ≈ ‘œ ADOMERCNEW"
+Else
+     MsgBox "!!!!!!!!!!! ƒ≈Õ ≈√ ¡‘¡”‘¡»« ≈ ‘œ ADOMERCNEW"
+End If
+
+Dim CC As String
+CC = GGET_CVALUE("SELECT C2 FROM PINAKES WHERE TYPOS=1 AND AYJON=1")
+If Trim(CC) = "S" Then
+    MsgBox "OK ÷–¡"
+    Else
+    MsgBox "!!!!!!!!!!! OXI OK ÷–¡"
+End If
+
+CC = GGET_CVALUE("SELECT C2 FROM PINAKES WHERE TYPOS=2 AND AYJON=1")
+If Trim(CC) = "H87" Then
+    MsgBox "OK MON"
+    Else
+    MsgBox "!!!!!!!!!!! OXI OK MON"
+End If
+
+Dim Q As String
+Q = "SELECT UBL ,EIDOS ,TITLOS,FORMA1,FORMA2,(SELECT COUNT(*) FROM TIM WHERE LEFT(ATIM,1)=PARASTAT.EIDOS) AS ARITMOSPARAST"
+
+Q = Q + " FROM PARASTAT WHERE  ISMYDATA=1 AND EIDOS IN (select DISTINCT Left(ATIM,1) AS PAR FROM TIM ) order by UBL DESC,TITLOS ASC"
+ ' Text2.Text = Q ' "SELECT UBL ,EIDOS ,TITLOS,FORMA1,FORMA2 FROM PARASTAT WHERE  ISMYDATA=1 AND EIDOS IN (select DISTINCT Left(ATIM,1) AS PAR FROM TIM ) order by TITLOS"
+
+Adodc1.RecordSource = Q
+Adodc1.Refresh
+
+If Adodc1.Recordset("UBL") = "380" Then
+   Shell "EXPLORER.EXE " + Adodc1.Recordset("FORMA1"), vbMaximizedFocus
+
+Else
+   MsgBox "≈À≈√Œ‘≈ ‘…” ÷œ—Ã≈” √…¡ PAR9,PAR10"
+   
+
+End If
+
+
 
 End Sub
 
