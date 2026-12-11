@@ -840,7 +840,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   203161601
+      Format          =   201654273
       CurrentDate     =   36494
    End
    Begin MSComCtl2.DTPicker APO 
@@ -852,7 +852,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   203161601
+      Format          =   201654273
       CurrentDate     =   36494
    End
    Begin TrueOleDBGrid80.TDBGrid TDBGrid2 
@@ -1209,7 +1209,6 @@ Begin VB.Form Par7MyData
       _ExtentX        =   21458
       _ExtentY        =   1720
       _Version        =   393217
-      Enabled         =   -1  'True
       TextRTF         =   $"par7MyData.frx":005E
    End
    Begin MSComctlLib.ImageList ImageList1 
@@ -1789,12 +1788,12 @@ Private Sub update2_sql_from_dbf(arxeio As String, SQLQ As String)
 104     sql.Open conSQL
         'SET DBF=DATA.Open conDBF
 
-106     DATA1.DatabaseName = "C:\LAGEURO"   'Text1.Text
+106     Data1.DatabaseName = "C:\LAGEURO"   'Text1.Text
 
-108     DATA1.RecordSource = arxeio
-110     DATA1.Refresh
+108     Data1.RecordSource = arxeio
+110     Data1.Refresh
 
-112     Set rDBF = DATA1.Recordset
+112     Set rDBF = Data1.Recordset
 
         'Label1.Caption = arxeio + " " + Format(rDBF.RecordCount, "######")
         'sql.Execute "DELETE FROM " + arxeio
@@ -7853,7 +7852,7 @@ Public Function ToXMLsub(ByVal noask As Integer, _
 
                             Else
 
-                                If Left(mTypPar, 3) = "3.1" Then ' ‘…‘Àœ”  ‘«”«” (¡–œ –ŸÀ«”≈…”)
+                                If Left(mTypPar, 3) = "3.1" Or Left(mTypPar, 3) = "5.1" Then ' ‘…‘Àœ”  ‘«”«” (¡–œ –ŸÀ«”≈…”)
                                 Else
 522                                 Set elem2Field = docStock.createElement("selfPricing"): elem2Field.Text = "true": elemField.appendChild elem2Field
                                 End If
@@ -8134,7 +8133,7 @@ Public Function ToXMLsub(ByVal noask As Integer, _
                                 ' .appendChild elem2Field
                   
                                 'fKatEsod(EGGTIM("kathgoria"))
-668                             If Left(mTypPar, 3) = "3.1" Then ' TITLOS KTHSHS
+668                             If Left(mTypPar, 3) = "3.1" Or Left(mTypPar, 3) = "5.1" Then  ' TITLOS KTHSHS
                                 Else
 670                                 Set elem2Field = docStock.createElement("expensesClassification") ' ‰ÁÏÈÔıÒ„˘ ÂÛÔ˜Á
                                     MclassificationType = "VAT_361"
@@ -8326,7 +8325,7 @@ Public Function ToXMLsub(ByVal noask As Integer, _
 816                                 Set elem3Field = docStock.createElement("ecls:amount"): elem3Field.Text = chDec(Format(SYN_KAU, "######0.##")): elem2Field.appendChild elem3Field
 818                                 elemField.appendChild elem2Field
 
-820                                 If Left(mTypPar, 3) = "3.1" Then ' TITLOS KTHSHS
+820                                 If Left(mTypPar, 3) = "3.1" Or Left(mTypPar, 3) = "5.1" Then  ' TITLOS KTHSHS
                                     Else
 822                                     Set elem2Field = docStock.createElement("expensesClassification") ' ‰ÁÏÈÔıÒ„˘ ÂÛÔ˜Á
 824                                     Set elem3Field = docStock.createElement("ecls:classificationType"): elem3Field.Text = "VAT_361": elem2Field.appendChild elem3Field
@@ -8405,7 +8404,7 @@ Public Function ToXMLsub(ByVal noask As Integer, _
 
                                     Next
                           
-892                                 If Left(mTypPar, 3) = "3.1" Then ' TITLOS KTHSHS
+892                                 If Left(mTypPar, 3) = "3.1" Or Left(mTypPar, 3) = "5.1" Then  ' TITLOS KTHSHS
                                     Else
 894                                     Set elem2Field = docStock.createElement("expensesClassification") ' ‰ÁÏÈÔıÒ„˘ ÂÛÔ˜Á
 896                                     Set elem3Field = docStock.createElement("ecls:classificationType"): elem3Field.Text = "VAT_361": elem2Field.appendChild elem3Field
@@ -12800,12 +12799,12 @@ Private Sub update_sql_from_dbf(arxeio As String)
         
         '  On Error GoTo 0
 
-108     DATA1.DatabaseName = "C:\LAGEURO" ' Text1.Text
+108     Data1.DatabaseName = "C:\LAGEURO" ' Text1.Text
 
-110     DATA1.RecordSource = "SELECT * FROM PEL WHERE EIDOS='e' ORDER BY KOD DESC"
-112     DATA1.Refresh
+110     Data1.RecordSource = "SELECT * FROM PEL WHERE EIDOS='e' ORDER BY KOD DESC"
+112     Data1.Refresh
 
-114     Set rDBF = DATA1.Recordset
+114     Set rDBF = Data1.Recordset
 
 116     Label1.Caption = arxeio + " " + Format(rDBF.RecordCount, "######")
         ' sql.Execute "DELETE FROM " + arxeio
