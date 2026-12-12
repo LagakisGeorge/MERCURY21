@@ -2034,6 +2034,8 @@ Function FINDPARAMETROI(KATEG As Integer, FORMA As String, _
                         parametros As String, _
                         DEFAULT As String, _
                         SXOLIA As String)
+'CATEG=-1 бафеи йаимоуяцио свокио
+
 
         '<EhHeader>
         On Error GoTo FINDPARAMETROI_Err

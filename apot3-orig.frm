@@ -1,7 +1,7 @@
 VERSION 5.00
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "ComDlg32.OCX"
 Object = "{00025600-0000-0000-C000-000000000046}#4.6#0"; "crystl32.ocx"
 Object = "{562E3E04-2C31-4ECE-83F4-4017EEE51D40}#8.0#0"; "todg8.ocx"
 Begin VB.Form apot3 
@@ -687,7 +687,7 @@ Begin VB.Form apot3
       _Version        =   393216
       CalendarTitleBackColor=   16711680
       CalendarTrailingForeColor=   16711680
-      Format          =   465305601
+      Format          =   136052737
       CurrentDate     =   38814
    End
    Begin MSComCtl2.DTPicker eos 
@@ -701,7 +701,7 @@ Begin VB.Form apot3
       _Version        =   393216
       CalendarTitleBackColor=   16711680
       CalendarTrailingForeColor=   16711680
-      Format          =   465305601
+      Format          =   136052737
       CurrentDate     =   38814
    End
    Begin VB.CommandButton Command4 
@@ -1017,9 +1017,9 @@ Private Sub aritmos_pelaton_Click()
 220     X = X + " HME>='" + Format(apo, "MM/DD/YYYY") + "' AND HME < '" + Format(DateAdd("D", 1, eos), "MM/DD/YYYY") + "'"
 230     X = X + " GROUP BY PARASTAT.TITLOS"
 
-240     Data1.ConnectionString = gConnect
-250     Data1.RecordSource = X
-260     Data1.Refresh
+240     data1.ConnectionString = gConnect
+250     data1.RecordSource = X
+260     data1.Refresh
 
 270     If Check1 Then
 
@@ -1266,28 +1266,28 @@ End If
 
 
 
-530     Data1.ConnectionString = gConnect
-540     Data1.RecordSource = Q
+530     data1.ConnectionString = gConnect
+540     data1.RecordSource = Q
 550  On Error GoTo EXO
-Data1.Refresh
+data1.Refresh
 
 Dim sumes(39)
 Dim k As Integer
 
 
-         Do While Not Data1.Recordset.EOF
+         Do While Not data1.Recordset.EOF
               
-              For k = 0 To Data1.Recordset.FIELDS.Count - 1
-                 If IsNumeric(Data1.Recordset.FIELDS(k).Value) And Data1.Recordset.FIELDS(k).Type <> 202 Then
-                     sumes(k) = sumes(k) + Data1.Recordset.FIELDS(k).Value
+              For k = 0 To data1.Recordset.FIELDS.Count - 1
+                 If IsNumeric(data1.Recordset.FIELDS(k).Value) And data1.Recordset.FIELDS(k).Type <> 202 Then
+                     sumes(k) = sumes(k) + data1.Recordset.FIELDS(k).Value
                  End If
               Next
-              Data1.Recordset.MoveNext
+              data1.Recordset.MoveNext
          Loop
 
 Dim sum_str
 sum_str = "0011111111111111111"
-         For k = 1 To Data1.Recordset.FIELDS.Count - 1
+         For k = 1 To data1.Recordset.FIELDS.Count - 1
 
              If mID(sum_str, k, 1) = "1" Then
                  GR2.Splits(0).columns(k).FooterText = Format(sumes(k), "######0.00")
@@ -1417,7 +1417,7 @@ Private Sub YPOLOGISMOS_Click()
            
 
 
-180     Data1.ConnectionString = gConnect
+180     data1.ConnectionString = gConnect
 
 
 
@@ -1428,7 +1428,7 @@ Private Sub YPOLOGISMOS_Click()
 
             Dim mnow As String
             
-            If fupd_eid = 1 Then
+            If fupd_eid <= 1 Then
                 mnow = "EID"
             Else
             
@@ -1497,7 +1497,7 @@ X = X + " ,'' AS [`] " ' ΓΙΑ ΝΑ ΜΗΝ ΚΟΛΛΑΕΙ ΔΕΞΙΑ ΤΟ ΤΕΛΕΥΤΑΙΟ ΠΕΔΙΟ
 
 390     Kinhseis = True
 
-        ' Kinhseis = False 'debug
+     '   Kinhseis = False 'debug
 
         '-------------------------------- NEO ARXH ===============================
 400     If Kinhseis Then
@@ -1663,11 +1663,11 @@ On Error Resume Next
 790         Text4.Text = X
         End If
 
-800     Data1.RecordSource = X
+800     data1.RecordSource = X
 
         On Error GoTo lathos
 
-810     Data1.Refresh
+810     data1.Refresh
 
         On Error Resume Next
 
@@ -1678,11 +1678,11 @@ On Error Resume Next
 820     If gm_fpa > 0 Then
 830         xd.Value = 1
 840         xd.DisplayValue = "9%"
-850         GR2.columns(gm_fpa).ValueItems.ADD xd
+850         GR2.columns(gm_fpa).ValueItems.Add xd
 
 860         xd.Value = 2
 870         xd.DisplayValue = "19%"
-880         GR2.columns(gm_fpa).ValueItems.ADD xd
+880         GR2.columns(gm_fpa).ValueItems.Add xd
 
 890         GR2.columns(gm_fpa).ValueItems.translate = True
 900         GR2.columns(gm_fpa).ValueItems.Presentation = dbgComboBox
@@ -1699,7 +1699,7 @@ On Error Resume Next
 940             If r7("typos") = 3 Then
 950                 xd.Value = Format(r7("ayjon"), "000")
 960                 xd.DisplayValue = r7("PERIGRAFH")
-970                 GR2.columns(m_kat).ValueItems.ADD xd
+970                 GR2.columns(m_kat).ValueItems.Add xd
                 Else
                 
 
@@ -1737,8 +1737,8 @@ On Error Resume Next
 
         Next
         Dim nT As Long
-        For k = 2 To Data1.Recordset.FIELDS.Count - 1
-          nT = Data1.Recordset(k).Type
+        For k = 2 To data1.Recordset.FIELDS.Count - 1
+          nT = data1.Recordset(k).Type
           If nT = 7 Or nT = 5 Or nT = 3 Or nT = 131 Then
              GR2.columns(k).NumberFormat = "######0.00"
           End If
@@ -1771,23 +1771,23 @@ On Error Resume Next
 Dim SUMES2(0 To 50)
 
 If synola.Value = vbChecked Then
-         Do While Not Data1.Recordset.EOF
+         Do While Not data1.Recordset.EOF
 
-             For k = 0 To Data1.Recordset.FIELDS.Count - 1
+             For k = 0 To data1.Recordset.FIELDS.Count - 1
 
-                 If IsNumeric(Data1.Recordset.FIELDS(k).Value) And Data1.Recordset.FIELDS(k).Type <> 202 Then
-                     SUMES2(k) = SUMES2(k) + Data1.Recordset.FIELDS(k).Value
+                 If IsNumeric(data1.Recordset.FIELDS(k).Value) And data1.Recordset.FIELDS(k).Type <> 202 Then
+                     SUMES2(k) = SUMES2(k) + data1.Recordset.FIELDS(k).Value
                     End If
 
                 Next
                ' DoEvents
 
-                Data1.Recordset.MoveNext
+                data1.Recordset.MoveNext
 
                 '  Exit Do
             Loop
 
-         For k = 0 To Data1.Recordset.FIELDS.Count - 1
+         For k = 0 To data1.Recordset.FIELDS.Count - 1
 
              If SUMES2(k) > 0 Then
                  GR2.Splits(0).columns(k).FooterText = Format(SUMES2(k), "######0.00")
@@ -2564,27 +2564,27 @@ Dim ANS2 As Integer, X As String
 
 
 
-530     Data1.ConnectionString = gConnect
-540     Data1.RecordSource = X
-550     Data1.Refresh
+530     data1.ConnectionString = gConnect
+540     data1.RecordSource = X
+550     data1.Refresh
 
 Dim sumes(39)
 Dim k As Integer
 
 
-         Do While Not Data1.Recordset.EOF
+         Do While Not data1.Recordset.EOF
               
-              For k = 0 To Data1.Recordset.FIELDS.Count - 1
-                 If IsNumeric(Data1.Recordset.FIELDS(k).Value) And Data1.Recordset.FIELDS(k).Type <> 202 Then
-                     sumes(k) = sumes(k) + Data1.Recordset.FIELDS(k).Value
+              For k = 0 To data1.Recordset.FIELDS.Count - 1
+                 If IsNumeric(data1.Recordset.FIELDS(k).Value) And data1.Recordset.FIELDS(k).Type <> 202 Then
+                     sumes(k) = sumes(k) + data1.Recordset.FIELDS(k).Value
                  End If
               Next
-              Data1.Recordset.MoveNext
+              data1.Recordset.MoveNext
          Loop
 
 Dim sum_str
 sum_str = "0011111111111111111"
-         For k = 1 To Data1.Recordset.FIELDS.Count - 1
+         For k = 1 To data1.Recordset.FIELDS.Count - 1
 
              If mID(sum_str, k, 1) = "1" Then
                  GR2.Splits(0).columns(k).FooterText = Format(sumes(k), "######0.00")
@@ -2675,17 +2675,17 @@ Private Sub GR2_HeadClick(ByVal ColIndex As Integer)
         Dim sumes(100) As String
 Dim k As Integer
 
-100     For k = 0 To Data1.Recordset.FIELDS.Count - 1
+100     For k = 0 To data1.Recordset.FIELDS.Count - 1
 110         sumes(k) = GR2.Splits(0).columns(k).FooterText    '  = Format(SUMES(k), "######0.00")
         Next
 
-120     If Data1.Recordset.sort = "[" & GR2.columns(ColIndex).DataField & "] asc" Then   ' strSort
-130         Data1.Recordset.sort = "[" & GR2.columns(ColIndex).DataField & "] desc"    ' strSort
+120     If data1.Recordset.Sort = "[" & GR2.columns(ColIndex).DataField & "] asc" Then   ' strSort
+130         data1.Recordset.Sort = "[" & GR2.columns(ColIndex).DataField & "] desc"    ' strSort
         Else
-140         Data1.Recordset.sort = "[" & GR2.columns(ColIndex).DataField & "] asc"    ' strSort
+140         data1.Recordset.Sort = "[" & GR2.columns(ColIndex).DataField & "] asc"    ' strSort
         End If
 
-150     For k = 0 To Data1.Recordset.FIELDS.Count - 1
+150     For k = 0 To data1.Recordset.FIELDS.Count - 1
 160         GR2.Splits(0).columns(k).FooterText = sumes(k)   '  = Format(SUMES(k), "######0.00")
         Next
 
@@ -2877,9 +2877,9 @@ Exit Sub
 510         X = "SELECT * FROM DOKEGGT3 " + synt + " ORDER BY [ΟΙΚΟΓ],[ΥΠΟ-ΟΙΚ]"
         End If
 
-520     Data1.ConnectionString = gConnect
-530     Data1.RecordSource = X
-540     Data1.Refresh
+520     data1.ConnectionString = gConnect
+530     data1.RecordSource = X
+540     data1.Refresh
 
 550     If Check1 Then
 
@@ -3764,9 +3764,9 @@ Private Sub Command8_Click()
 520         X = "SELECT * FROM DOKEGGT3"
         End If
 
-530     Data1.ConnectionString = gConnect
-540     Data1.RecordSource = X
-550     Data1.Refresh
+530     data1.ConnectionString = gConnect
+540     data1.RecordSource = X
+550     data1.Refresh
 
 
 
@@ -4531,9 +4531,9 @@ Private Sub Command9_Click()
 530         X = "SELECT * FROM DOKEGGT3"
         End If
 
-540     Data1.ConnectionString = gConnect
-550     Data1.RecordSource = X
-560     Data1.Refresh
+540     data1.ConnectionString = gConnect
+550     data1.RecordSource = X
+560     data1.Refresh
 
 570     If Check1 Then
 
@@ -4694,7 +4694,7 @@ Private Sub Form_Load()
 
 
 
-        fupd_eid = FINDPARAMETROI(1, "APOT3", "fupd_eid", "1", "=1 σημαινει υπολογιζει τα υπολ. των ειδών και τα αποθηκευει")
+        fupd_eid = FINDPARAMETROI(-1, "APOT3", "fupd_eid", "1", "=1 σημαινει υπολογιζει τα υπολ. των ειδών και τα αποθηκευει 2=OXI")
 
 
         F_PLATOS_FORMAS = FINDPARAMETROI(1, "APOT3", "F_PLATOS_FORMAS", "15625", "Πλάτος φόρμας")
@@ -5154,7 +5154,7 @@ Private Function getFilter() As String
 140                 tmp = tmp & " AND "
                 End If
 
-150             If Data1.Recordset(F_COL.ColIndex).Type = 5 Then    '
+150             If data1.Recordset(F_COL.ColIndex).Type = 5 Then    '
 160                 If InStr(">< >= <=  = ", Left(F_COL.FILTERTEXT, 1)) > 0 And Len(F_COL.FILTERTEXT) > 1 And IsNumeric(Right(F_COL.FILTERTEXT, 1)) Then
 170                     tmp = tmp & F_COL.DataField & F_COL.FILTERTEXT
                     Else
@@ -5251,7 +5251,7 @@ Private Sub GR2_FilterChange()
 
 120     GR2.HoldFields
 
-130     Data1.Recordset.Filter = getFilter()
+130     data1.Recordset.Filter = getFilter()
 
 140     GR2.Col = c
 
@@ -5314,7 +5314,7 @@ Private Sub GR2_GroupColMove(ByVal Position As Integer, _
 
 150     GR2.HoldFields
 
-160     Data1.Recordset.sort = strSort
+160     data1.Recordset.Sort = strSort
 
         '<EhFooter>
         Exit Sub
