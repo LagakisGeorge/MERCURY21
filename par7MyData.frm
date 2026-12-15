@@ -840,7 +840,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   153681921
+      Format          =   307232769
       CurrentDate     =   36494
    End
    Begin MSComCtl2.DTPicker APO 
@@ -852,7 +852,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   153681921
+      Format          =   307232769
       CurrentDate     =   36494
    End
    Begin TrueOleDBGrid80.TDBGrid TDBGrid2 
@@ -1209,7 +1209,6 @@ Begin VB.Form Par7MyData
       _ExtentX        =   21458
       _ExtentY        =   1720
       _Version        =   393217
-      Enabled         =   -1  'True
       TextRTF         =   $"par7MyData.frx":005E
    End
    Begin MSComctlLib.ImageList ImageList1 
@@ -14760,9 +14759,12 @@ Public Function ToJason(ByVal noask As Integer, _
                             
 894                             If gVal(RR(1)) > 0 Then  ' KATHGORIA PARAKRATHSHS KAI POSOSTO PARAKRATHSHS
 896                                 SJ = SJ + Chr(13) + "  ""taxCategory"":" + RR(1)
+                                    SJ = SJ + Chr(13) + ",""taxType"":1 "
 898                                 SJ = SJ + Chr(13) + ",""taxCategoryUbl"":""104"" "
 
                                     Dim taxPercent As Single
+                                    
+                                    
 
 902                                 If RR(1) = 4 Then
 904                                     taxPercent = 3  '??????????  ?a?f?t?
