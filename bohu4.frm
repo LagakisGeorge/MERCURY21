@@ -280,50 +280,61 @@ Begin VB.Form bohu4
             Key             =   ""
          EndProperty
          BeginProperty ListImage2 {2C247F27-8591-11D1-B16A-00C0F0283628} 
-            Picture         =   "bohu4.frx":005E
+            Picture         =   "bohu4.frx":0552
             Key             =   ""
          EndProperty
          BeginProperty ListImage3 {2C247F27-8591-11D1-B16A-00C0F0283628} 
-            Picture         =   "bohu4.frx":00BC
+            Picture         =   "bohu4.frx":05B0
             Key             =   ""
          EndProperty
          BeginProperty ListImage4 {2C247F27-8591-11D1-B16A-00C0F0283628} 
-            Picture         =   "bohu4.frx":011A
+            Picture         =   "bohu4.frx":060E
             Key             =   ""
          EndProperty
          BeginProperty ListImage5 {2C247F27-8591-11D1-B16A-00C0F0283628} 
-            Picture         =   "bohu4.frx":0178
+            Picture         =   "bohu4.frx":066C
             Key             =   ""
          EndProperty
          BeginProperty ListImage6 {2C247F27-8591-11D1-B16A-00C0F0283628} 
-            Picture         =   "bohu4.frx":01D6
+            Picture         =   "bohu4.frx":06CA
             Key             =   ""
          EndProperty
          BeginProperty ListImage7 {2C247F27-8591-11D1-B16A-00C0F0283628} 
-            Picture         =   "bohu4.frx":0234
+            Picture         =   "bohu4.frx":0728
             Key             =   ""
          EndProperty
          BeginProperty ListImage8 {2C247F27-8591-11D1-B16A-00C0F0283628} 
-            Picture         =   "bohu4.frx":0292
+            Picture         =   "bohu4.frx":0786
             Key             =   ""
          EndProperty
          BeginProperty ListImage9 {2C247F27-8591-11D1-B16A-00C0F0283628} 
-            Picture         =   "bohu4.frx":02F0
+            Picture         =   "bohu4.frx":07E4
             Key             =   ""
          EndProperty
          BeginProperty ListImage10 {2C247F27-8591-11D1-B16A-00C0F0283628} 
-            Picture         =   "bohu4.frx":034E
+            Picture         =   "bohu4.frx":0842
             Key             =   ""
          EndProperty
          BeginProperty ListImage11 {2C247F27-8591-11D1-B16A-00C0F0283628} 
-            Picture         =   "bohu4.frx":03AC
+            Picture         =   "bohu4.frx":08A0
             Key             =   ""
          EndProperty
          BeginProperty ListImage12 {2C247F27-8591-11D1-B16A-00C0F0283628} 
-            Picture         =   "bohu4.frx":040A
+            Picture         =   "bohu4.frx":08FE
             Key             =   ""
          EndProperty
       EndProperty
+   End
+   Begin VB.Label lblΑνΠροκειται 
+      AutoSize        =   -1  'True
+      BackStyle       =   0  'Transparent
+      Caption         =   "Αν προκειται για Επιταγές οι φόρμες είναι:paralepit.rpt και epitpromi.rpt και δεν αλλάζουν"
+      ForeColor       =   &H8000000B&
+      Height          =   195
+      Left            =   6720
+      TabIndex        =   34
+      Top             =   4800
+      Width           =   6570
    End
    Begin VB.Label lblLABELFORMAS 
       AutoSize        =   -1  'True
@@ -582,9 +593,9 @@ Private Sub Form_Load()
 100     '  mForm_Load Me, fh, fw, ft, fl
 110     Me.Picture = LoadPicture(gPicture)
 
-120     data1.ConnectionString = gConnect
-130     data1.RecordSource = "select *from XREOPIS ORDER BY EIDOS"
-140     data1.Refresh
+120     DATA1.ConnectionString = gConnect
+130     DATA1.RecordSource = "select *from XREOPIS ORDER BY EIDOS"
+140     DATA1.Refresh
 150     Me.KeyPreview = True
         'SkinFramework1.LoadSkin "c:\mercvb\Styles\Office2007.cjstyles", ""
         ' 'SkinFramework1.LoadSkin "c:\mercvb\Styles\WinXP.Luna.cjstyles", "NormalBlue.ini"
@@ -652,7 +663,7 @@ Private Sub cmdAdd_Click()
         '</EhHeader>
         On Error GoTo AddErr
 
-100     data1.Recordset.AddNew
+100     DATA1.Recordset.AddNew
 
         Exit Sub
 
@@ -683,8 +694,8 @@ Private Sub cmdDelete_Click()
         '</EhHeader>
         On Error GoTo DeleteErr
 
-100     With data1.Recordset
-110         .Delete
+100     With DATA1.Recordset
+110         .delete
 120         .MoveNext
 
 130         If .EOF Then .MoveLast
@@ -720,7 +731,7 @@ Private Sub cmdRefresh_Click()
         '</EhHeader>
         On Error GoTo RefreshErr
 
-100     data1.Refresh
+100     DATA1.Refresh
 
         Exit Sub
 
@@ -751,7 +762,7 @@ Private Sub cmdUpdate_Click()
         '</EhHeader>
         On Error Resume Next
 
-100     data1.Recordset.UpdateBatch
+100     DATA1.Recordset.UpdateBatch
 
         '<EhFooter>
         Exit Sub
