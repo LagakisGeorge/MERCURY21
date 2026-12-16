@@ -1,7 +1,7 @@
 VERSION 5.00
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
-Object = "{0ECD9B60-23AA-11D0-B351-00A0C9055D8E}#6.0#0"; "MSHFLXGD.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
+Object = "{0ECD9B60-23AA-11D0-B351-00A0C9055D8E}#6.0#0"; "mshflxgd.ocx"
 Object = "{3B7C8863-D78F-101B-B9B5-04021C009402}#1.2#0"; "Richtx32.ocx"
 Object = "{00025600-0000-0000-C000-000000000046}#4.6#0"; "crystl32.ocx"
 Begin VB.Form EPIT1 
@@ -27,7 +27,7 @@ Begin VB.Form EPIT1
       Width           =   2175
    End
    Begin VB.CommandButton Command3 
-      Caption         =   "Αρίθμηση"
+      Caption         =   "ΑλλαγήΑρίθμησης"
       Height          =   330
       Left            =   3840
       TabIndex        =   32
@@ -60,6 +60,7 @@ Begin VB.Form EPIT1
       _ExtentX        =   5530
       _ExtentY        =   4260
       _Version        =   393217
+      Enabled         =   -1  'True
       TextRTF         =   $"epit1.frx":0004
    End
    Begin MSAdodcLib.Adodc Adodc1 
@@ -437,7 +438,7 @@ Begin VB.Form EPIT1
       _Version        =   393216
       CalendarTitleBackColor=   16711680
       CalendarTrailingForeColor=   16711680
-      Format          =   497942529
+      Format          =   202702849
       CurrentDate     =   38814
    End
    Begin MSComCtl2.DTPicker hmel 
@@ -451,7 +452,7 @@ Begin VB.Form EPIT1
       _Version        =   393216
       CalendarTitleBackColor=   16711680
       CalendarTrailingForeColor=   16711680
-      Format          =   497942529
+      Format          =   202702849
       CurrentDate     =   38814
    End
    Begin VB.Label Label9 
@@ -922,7 +923,7 @@ Private Sub Command2_Click()
         Gdb.Execute "UPDATE XREOPIS SET ARITMISI=" + str(Val(Text1.Text)) + "   WHERE EIDOS=" + Right(Combo2.Text, 3)
 
         
-        Command2.Enabled = False
+      '  Command2.Enabled = False
         
 
 '        Dim R9 As New ADODB.Recordset
