@@ -2,7 +2,7 @@ VERSION 5.00
 Object = "{6B7E6392-850A-101B-AFC0-4210102A8DA7}#1.3#0"; "COMCTL32.OCX"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
 Object = "{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}#2.2#0"; "MSCOMCTL.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
 Object = "{3B7C8863-D78F-101B-B9B5-04021C009402}#1.2#0"; "Richtx32.ocx"
 Object = "{00025600-0000-0000-C000-000000000046}#4.6#0"; "crystl32.ocx"
 Object = "{562E3E04-2C31-4ECE-83F4-4017EEE51D40}#8.0#0"; "todg8.ocx"
@@ -63,18 +63,20 @@ Begin VB.Form Par7MyData
    Begin VB.CommandButton CMDENARXIAPOSTOLIS 
       Caption         =   "ΕΝΑΡΞΗ αποστολης"
       Height          =   360
-      Left            =   240
+      Left            =   12480
       TabIndex        =   69
-      Top             =   7800
-      Width           =   1812
+      Top             =   12000
+      Visible         =   0   'False
+      Width           =   1815
    End
    Begin VB.CommandButton CMDLIXIAPOSTOLIS 
       Caption         =   "ληψη δελτιου αποστολης"
       Height          =   360
-      Left            =   2280
+      Left            =   14400
       TabIndex        =   68
-      Top             =   7800
-      Width           =   1812
+      Top             =   12000
+      Visible         =   0   'False
+      Width           =   1815
    End
    Begin VB.CommandButton Command14 
       Caption         =   "ελεγχος ΔΑ με μαρκ GetDeliveryNoteStatus "
@@ -840,7 +842,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   307232769
+      Format          =   208404481
       CurrentDate     =   36494
    End
    Begin MSComCtl2.DTPicker APO 
@@ -852,7 +854,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   307232769
+      Format          =   208404481
       CurrentDate     =   36494
    End
    Begin TrueOleDBGrid80.TDBGrid TDBGrid2 
@@ -1788,12 +1790,12 @@ Private Sub update2_sql_from_dbf(arxeio As String, SQLQ As String)
 104     sql.Open conSQL
         'SET DBF=DATA.Open conDBF
 
-106     DATA1.DatabaseName = "C:\LAGEURO"   'Text1.Text
+106     Data1.DatabaseName = "C:\LAGEURO"   'Text1.Text
 
-108     DATA1.RecordSource = arxeio
-110     DATA1.Refresh
+108     Data1.RecordSource = arxeio
+110     Data1.Refresh
 
-112     Set rDBF = DATA1.Recordset
+112     Set rDBF = Data1.Recordset
 
         'Label1.Caption = arxeio + " " + Format(rDBF.RecordCount, "######")
         'sql.Execute "DELETE FROM " + arxeio
@@ -4674,50 +4676,52 @@ Private Sub ENARXI2APOSTOLIS(ByVal carrierAFM As String, _
 
 End Sub
 
-Private Sub CMDENARXIAPOSTOLIS_Click()
+'Private Sub CMDENARXIAPOSTOLIS_Click()
+'htan test
+'    Dim qrl  As String: qrl = "https://mydataapidev.aade.gr/TimologioQR/QRInfo?q=vZGdPC4qtv61lfj3tMcBWCVzle6HNmunsN6JjmX4e9gLqhLIIIUNGzIx6YzWdXmeg0fsTOtxriHc%2bCRo3shXRfuFVdEayG8L9Xt9%2fSH8HaE%3d"
+'
+'    '"https://mydataapidev.aade.gr/TimologioQR/QRInfo?q=NziZ2b5egY41ooVijo%2fjtSMRj7CvuLB%2fxG1YnEyrsSdlsH7ef9ZcgJZCLIFhuHMUa6Cp8pQjpI4ErLYp4fpsmjaTE7asa34Phn2SIB5cM4c%3d"
+'    'https://mydataapidev.aade.gr/RegisterTransfer
+'
+'    'https://mydatapi.aade.gr/myDATA/ConfirmDeliveryOutcome
+'    Dim TXML As String
+'Dim afmcarr As String
+'afmcarr = InputBox("αφμ μεταφορέα", "αφμ μεταφορικης")
+'
+'    TXML = "<?xml version=""1.0"" encoding=""utf-8""?>"   'qrUrl,outcome"
+'    TXML = TXML + "<Transport>"
+'    TXML = TXML + "<qrUrl>" + qrl + "</qrUrl>"
+'
+'    TXML = TXML + "<transportDetail>"
+'
+'    Dim ark As String: ark = "PMT4231"
+'
+'    TXML = TXML + "<vehicleNumber>" + ark + "</vehicleNumber>"
+'
+'    Dim TYPOS As String: TYPOS = "7"
+'
+'    TXML = TXML + "<transportType>" + TYPOS + "</transportType>"
+'
+'    TXML = TXML + "<carrierVatNumber>" + afmcarr + "</carrierVatNumber>"
+'
+'    Dim LoN, LAT As String
+'
+'    LoN = "24.12468"
+'    LAT = "41.136"
+'
+'    'txml = txml + "<longitude>" + LoN + "</longitude>"
+'    'txml = txml + "<latitude>" + LAT + "</latitude>"
+'
+'    'Κωδικός Περιγραφή 1 Φορτηγό Δημόσιας Χρήσης 2 Φορτηγό Ιδιωτικής Χρήσης
+'    '3 Πλοίο 4 Τρένο 5 Αεροπλάνο 6 Λοιπά Μεταφορικά Μέσα (π.χ Δίκυκλα, ..) 7 ’νευ
+'
+'    TXML = TXML + "</transportDetail>"
+'
+'    TXML = TXML + "</Transport>"
+'
+'    Dim DUM As String: DUM = ENARXIAPOS(TXML, " ")
 
-    Dim qrl  As String: qrl = "https://mydataapidev.aade.gr/TimologioQR/QRInfo?q=vZGdPC4qtv61lfj3tMcBWCVzle6HNmunsN6JjmX4e9gLqhLIIIUNGzIx6YzWdXmeg0fsTOtxriHc%2bCRo3shXRfuFVdEayG8L9Xt9%2fSH8HaE%3d"
-
-    '"https://mydataapidev.aade.gr/TimologioQR/QRInfo?q=NziZ2b5egY41ooVijo%2fjtSMRj7CvuLB%2fxG1YnEyrsSdlsH7ef9ZcgJZCLIFhuHMUa6Cp8pQjpI4ErLYp4fpsmjaTE7asa34Phn2SIB5cM4c%3d"
-    'https://mydataapidev.aade.gr/RegisterTransfer
-
-    'https://mydatapi.aade.gr/myDATA/ConfirmDeliveryOutcome
-    Dim TXML As String
-
-    TXML = "<?xml version=""1.0"" encoding=""utf-8""?>"   'qrUrl,outcome"
-    TXML = TXML + "<Transport>"
-    TXML = TXML + "<qrUrl>" + qrl + "</qrUrl>"
-
-    TXML = TXML + "<transportDetail>"
-
-    Dim ark As String: ark = "PMT4231"
-
-    TXML = TXML + "<vehicleNumber>" + ark + "</vehicleNumber>"
-
-    Dim TYPOS As String: TYPOS = "7"
-
-    TXML = TXML + "<transportType>" + TYPOS + "</transportType>"
-
-    TXML = TXML + "<carrierVatNumber>150144455</carrierVatNumber>"
-
-    Dim LoN, LAT As String
-
-    LoN = "24.12468"
-    LAT = "41.136"
-
-    'txml = txml + "<longitude>" + LoN + "</longitude>"
-    'txml = txml + "<latitude>" + LAT + "</latitude>"
-
-    'Κωδικός Περιγραφή 1 Φορτηγό Δημόσιας Χρήσης 2 Φορτηγό Ιδιωτικής Χρήσης
-    '3 Πλοίο 4 Τρένο 5 Αεροπλάνο 6 Λοιπά Μεταφορικά Μέσα (π.χ Δίκυκλα, ..) 7 ’νευ
-
-    TXML = TXML + "</transportDetail>"
-
-    TXML = TXML + "</Transport>"
-
-    Dim DUM As String: DUM = ENARXIAPOS(TXML, " ")
-
-End Sub
+'End Sub
 
 Public Function ENARXIAPOS(ByVal TXML As String, TIMOL As String) As String
       
@@ -7225,7 +7229,7 @@ Public Function ToXMLsub(ByVal noask As Integer, _
                     '    MsgBox (" ΠΡΟΒΛΗΜΑ ΣΤΟ ΠΑΡΑΣΤΑΤΙΚΟ " + sqldt(0)("ATIM").ToString)
                     '  End If
 
-                    Dim eggtim As New ADODB.Recordset
+                    Dim EGGTIM As New ADODB.Recordset
 
 232                 Me.Caption = "ΠΑΡΑΣΤΑΤΙΚΑ " + str(I + 1)
                 
@@ -7254,12 +7258,12 @@ Public Function ToXMLsub(ByVal noask As Integer, _
 248                     C56 = C56 + " FROM EGGTIM G  INNER JOIN EID D  ON G.KODE=D.KOD "
 250                     C56 = C56 + " WHERE  POSO<>0  " + exei_axia + "  and ID_NUM=" + str(SQLDT("ID_NUM"))
 252                     C56 = C56 + " GROUP BY G.ID,CONVERT(INTEGER,G.FPA),CONVERT(INTEGER,KATHGORIA), ISNULL(D.APALLFPA,0),G.KODE,G.POSO,MIKTAKILA,G.ONOMA,G.MONA,G.OTHERMEASUREMENTUNITQUANTITY , G.OTHERMEASUREMENTUNITTITLE,D.DISCOUNTOPTION,MIKTA"   ' G.FPA,KATHGORIA,APALLFPA "
-254                     eggtim.Open C56, Gdb, adOpenDynamic, adLockOptimistic
+254                     EGGTIM.Open C56, Gdb, adOpenDynamic, adLockOptimistic
                     Else   ' ΜΟΝΟ ΑΠΟ ΠΑΡΑΣΤΑΤΙΚΟ
 256                     C56 = "SELECT D.DISCOUNTOPTION,G.OTHERMEASUREMENTUNITQUANTITY , G.OTHERMEASUREMENTUNITTITLE,G.KODE,G.POSO,ISNULL(G.MIKTAKILA,0) AS MIKTAKILA,G.ONOMA,G.MONA,G.ID,'1' AS KATHGORIA,CONVERT(INTEGER,G.FPA) AS FPA,ROUND(SUM(ISNULL(KAU_AJIA,0)),3) AS KAU_AJIA,MIKTA, "
 258                     C56 = C56 + " ROUND(SUM(ISNULL(MIK_AJIA,0)),2) AS MIK_AJIA, ISNULL(D.APALLFPA,0) AS APAL  "
 260                     C56 = C56 + " FROM EGGTIM  G  INNER JOIN EID D  ON G.KODE=D.KOD WHERE POSO<>0 " + exei_axia + " AND ID_NUM=" + str(SQLDT("ID_NUM")) + " GROUP BY G.ID,CONVERT(INTEGER,G.FPA), ISNULL(D.APALLFPA,0),G.KODE,G.POSO, MIKTAKILA,G.ONOMA,G.MONA ,G.OTHERMEASUREMENTUNITQUANTITY , G.OTHERMEASUREMENTUNITTITLE,D.DISCOUNTOPTION,MIKTA " ' G.FPA,APALLFPA "
-262                     eggtim.Open C56, Gdb, adOpenDynamic, adLockOptimistic
+262                     EGGTIM.Open C56, Gdb, adOpenDynamic, adLockOptimistic
                     
                     End If
                 
@@ -7278,20 +7282,20 @@ Public Function ToXMLsub(ByVal noask As Integer, _
 
                     Dim PROTO          As Long: PROTO = 0 ' ΤΟ ΠΡΟΤΟ ΕΓΓΤΙΜ ΓΙΑ ΝΑ PAREI THN DIAFORA STO KAU_AJIA
 
-268                 Do While Not eggtim.EOF
+268                 Do While Not EGGTIM.EOF
 
-                        If PROTO = 0 Then PROTO = eggtim!ID
-270                     suma_kathg = suma_kathg + eggtim!kau_ajia
-272                     SUM_MIK2 = SUM_MIK2 + eggtim!MIK_AJIA
+                        If PROTO = 0 Then PROTO = EGGTIM!ID
+270                     suma_kathg = suma_kathg + EGGTIM!kau_ajia
+272                     SUM_MIK2 = SUM_MIK2 + EGGTIM!MIK_AJIA
 
-                        SUMESFPASEIRON = SUMESFPASEIRON + (eggtim!MIK_AJIA - eggtim!kau_ajia)
+                        SUMESFPASEIRON = SUMESFPASEIRON + (EGGTIM!MIK_AJIA - EGGTIM!kau_ajia)
 
-274                     eggtim.MoveNext
+274                     EGGTIM.MoveNext
                     Loop
 
 276                 SUM_MIK2 = GGET_NVALUE("SELECT SUM(MIK_AJIA) FROM EGGTIM WHERE ID_NUM=" + str(SQLDT("ID_NUM")))
 
-278                 eggtim.MoveFirst
+278                 EGGTIM.MoveFirst
                 
                     'Dim DUM As New DataTable
 280                 F_ID_NUMS(I + 1) = SQLDT("ID_NUM") ' ' ΑΠΟΘΗΚΕΥΕΙ ΤΑ ID_NUM ΓΙΑ ΝΑ ΤΑ ΘΥΜΑΤΑΙ ΟΤΑΝ ΕΡΘΕΙ Η ΑΠΑΝΤΗΣΗ ΑΠΟ ΑΑΔΕ
@@ -7973,19 +7977,19 @@ Public Function ToXMLsub(ByVal noask As Integer, _
 
                         Dim MclassificationCategory, MclassificationType As String
                         '====================================================================================================================
-576                     Do While Not eggtim.EOF
+576                     Do While Not EGGTIM.EOF
                             'For n = 1 To 3 ' SEIRES TIMOLOGIOY
 578                         L = L + 1
 
                             Dim AJ As Double
 
-580                         If IsNull(eggtim("KAU_AJIA")) Then
+580                         If IsNull(EGGTIM("KAU_AJIA")) Then
 582                             AJ = 0
                             Else
-584                             AJ = eggtim("KAU_AJIA")  ' Math.Round(EGGTIM(L)("POSO") * EGGTIM(L)("TIMM") * (1 - EGGTIM(L)("EKPT") / 100), 2)
+584                             AJ = EGGTIM("KAU_AJIA")  ' Math.Round(EGGTIM(L)("POSO") * EGGTIM(L)("TIMM") * (1 - EGGTIM(L)("EKPT") / 100), 2)
                             End If
 
-586                         SumEsodExod(eggtim("KATHGORIA")) = SumEsodExod(eggtim("KATHGORIA")) + AJ
+586                         SumEsodExod(EGGTIM("KATHGORIA")) = SumEsodExod(EGGTIM("KATHGORIA")) + AJ
 
                             Dim VAT As String
 
@@ -7998,13 +8002,13 @@ Public Function ToXMLsub(ByVal noask As Integer, _
                             '7 ’νευ Φ.Π.Α. 0%
                             '8 Εγγραφές χωρίς ΦΠΑ  (πχ Μισθοδοσία, Αποσβέσεις)
                             
-588                         VAT = Format(antFPA(eggtim("FPA")), "0")
+588                         VAT = Format(antFPA(EGGTIM("FPA")), "0")
 590                         SYN_KAU = SYN_KAU + AJ
 
-592                         If eggtim("FPA") = 5 Then
+592                         If EGGTIM("FPA") = 5 Then
 594                             fpaRow = 0
                             Else
-596                             fpaRow = eggtim("MIK_AJIA") - eggtim("KAU_AJIA")
+596                             fpaRow = EGGTIM("MIK_AJIA") - EGGTIM("KAU_AJIA")
 
 598                             If fpaRow > 0 And OK_DIFF = 0 Then
 600                                 fpaRow = fpaRow + DIFF_FPA
@@ -8032,16 +8036,16 @@ Public Function ToXMLsub(ByVal noask As Integer, _
                             
                                 Dim monada As Integer
 
-614                             monada = GGET_NVALUE("SELECT ISNULL(TIMH,1) as mm FROM PINAKES WHERE TYPOS=2 AND PERIGRAFH LIKE '%" + eggtim("MONA") + "%' ")
+614                             monada = GGET_NVALUE("SELECT ISNULL(TIMH,1) as mm FROM PINAKES WHERE TYPOS=2 AND PERIGRAFH LIKE '%" + EGGTIM("MONA") + "%' ")
 
 616                             If monada = 0 Then monada = 1
-618                             Set elem2Field = docStock.createElement("itemCode"): elem2Field.Text = eggtim("kode"): elemField.appendChild elem2Field
-620                             Set elem2Field = docStock.createElement("itemDescr"): elem2Field.Text = eggtim("onoma"): elemField.appendChild elem2Field
+618                             Set elem2Field = docStock.createElement("itemCode"): elem2Field.Text = EGGTIM("kode"): elemField.appendChild elem2Field
+620                             Set elem2Field = docStock.createElement("itemDescr"): elem2Field.Text = EGGTIM("onoma"): elemField.appendChild elem2Field
 
                                 If m_is_benzinadiko = 1 Then
                                     If isDiakin >= 1 Then
-                                        If InStr("10 11 12 13 14 15 20 21 30 31 32 33 34 35 36 37 38 40 41 42 43 44 50 60 61 70 71 72", Trim(eggtim("kode"))) > 0 Then   'μονο στου βενζιναδικου να βγαζει fuelcode
-                                            Set elem2Field = docStock.createElement("fuelCode"): elem2Field.Text = Trim(eggtim("kode")): elemField.appendChild elem2Field
+                                        If InStr("10 11 12 13 14 15 20 21 30 31 32 33 34 35 36 37 38 40 41 42 43 44 50 60 61 70 71 72", Trim(EGGTIM("kode"))) > 0 Then   'μονο στου βενζιναδικου να βγαζει fuelcode
+                                            Set elem2Field = docStock.createElement("fuelCode"): elem2Field.Text = Trim(EGGTIM("kode")): elemField.appendChild elem2Field
                                         End If
                                     End If
                                 End If
@@ -8050,13 +8054,13 @@ Public Function ToXMLsub(ByVal noask As Integer, _
                                 ' EAN EINAI SYGK.DELTIO EPISTROFHS
                                 If isDiakin = 2 Then ' DA ΣΥΓΚΕΝΤΡΩΤΙΚΟ ΚΛΠ    'And Split(f_SDA, ";")(1) = Left(sqlDt("ATIM"), 1) Then
                                     If Split(ctypos, ";")(0) = "10.1" Then
-                                        Set elem2Field = docStock.createElement("quantity"): elem2Field.Text = Replace(Format(eggtim("poso") - eggtim("MIKTA"), "######0.000"), ",", "."): elemField.appendChild elem2Field
+                                        Set elem2Field = docStock.createElement("quantity"): elem2Field.Text = Replace(Format(EGGTIM("poso") - EGGTIM("MIKTA"), "######0.000"), ",", "."): elemField.appendChild elem2Field
                                     Else
-                                        Set elem2Field = docStock.createElement("quantity"): elem2Field.Text = Replace(Format(eggtim("poso"), "######0.000"), ",", "."): elemField.appendChild elem2Field
+                                        Set elem2Field = docStock.createElement("quantity"): elem2Field.Text = Replace(Format(EGGTIM("poso"), "######0.000"), ",", "."): elemField.appendChild elem2Field
                                     End If
                                     ' Set elem2Field = docStock.createElement("quantity"): elem2Field.Text = Replace(Format(eggtim("poso") - eggtim("MIKTAKILA"), "######0.000"), ",", "."): elemField.appendChild elem2Field
                                 Else
-622                                 Set elem2Field = docStock.createElement("quantity"): elem2Field.Text = Replace(Format(eggtim("poso"), "######0.000"), ",", "."): elemField.appendChild elem2Field
+622                                 Set elem2Field = docStock.createElement("quantity"): elem2Field.Text = Replace(Format(EGGTIM("poso"), "######0.000"), ",", "."): elemField.appendChild elem2Field
                                 End If
 
 624                             Set elem2Field = docStock.createElement("measurementUnit"): elem2Field.Text = str(monada): elemField.appendChild elem2Field
@@ -8075,11 +8079,11 @@ Public Function ToXMLsub(ByVal noask As Integer, _
 634                         Set elem2Field = docStock.createElement("vatCategory"): elem2Field.Text = mVat: elemField.appendChild elem2Field
 636                         Set elem2Field = docStock.createElement("vatAmount"): elem2Field.Text = chDec(Format(fpaRow, "######0.##")): elemField.appendChild elem2Field
 
-                            If IsNull(eggtim("DISCOUNTOPTION")) Then
+                            If IsNull(EGGTIM("DISCOUNTOPTION")) Then
                             
                             Else
 
-                                If nNull(eggtim("DISCOUNTOPTION")) = 0 Then
+                                If nNull(EGGTIM("DISCOUNTOPTION")) = 0 Then
                                     Set elem2Field = docStock.createElement("discountOption"): elem2Field.Text = "false": elemField.appendChild elem2Field
                                 Else
                                     Set elem2Field = docStock.createElement("discountOption"): elem2Field.Text = "true": elemField.appendChild elem2Field
@@ -8098,7 +8102,7 @@ Public Function ToXMLsub(ByVal noask As Integer, _
 644                                 mAPAL = str(SQLDT("APALAGIFPA"))
                                 Else
 
-646                                 If eggtim("apal") = 0 Then mAPAL = str(SQLDT("APALAGIFPA")) Else mAPAL = str(eggtim("apal"))
+646                                 If EGGTIM("apal") = 0 Then mAPAL = str(SQLDT("APALAGIFPA")) Else mAPAL = str(EGGTIM("apal"))
                                 End If
 
 648                             If Val(mAPAL) = 99 Then
@@ -8123,7 +8127,7 @@ Public Function ToXMLsub(ByVal noask As Integer, _
                                     MclassificationCategory = Split(cTyposExod, ";")(1)
 660                                 Set elem3Field = docStock.createElement("ecls:classificationCategory"): elem3Field.Text = MclassificationCategory: elem2Field.appendChild elem3Field
                                 Else
-                                    MclassificationCategory = fKatEXod(eggtim("kathgoria"))
+                                    MclassificationCategory = fKatEXod(EGGTIM("kathgoria"))
 662                                 Set elem3Field = docStock.createElement("ecls:classificationCategory"): elem3Field.Text = MclassificationCategory: elem2Field.appendChild elem3Field
                                     ' fKatEsod(EGGTIM("kathgoria"))
                                 End If
@@ -8160,19 +8164,19 @@ Public Function ToXMLsub(ByVal noask As Integer, _
 686                                 Set elem3Field = docStock.createElement("n1:classificationCategory"): elem3Field.Text = MclassificationCategory: elem2Field.appendChild elem3Field
                                 Else
                             
-688                                 If eggtim("kathgoria") = 8 Or Len(Trim(Split(ctypos, ";")(1))) = 0 Or fKatEsod(eggtim("kathgoria")) = "category1_95" Then ' εγγυοδοσια Ή ΕΧΕΙ ΚΕΝΟ Ε3 Π.Χ. 1_95 CATEGORY
+688                                 If EGGTIM("kathgoria") = 8 Or Len(Trim(Split(ctypos, ";")(1))) = 0 Or fKatEsod(EGGTIM("kathgoria")) = "category1_95" Then ' εγγυοδοσια Ή ΕΧΕΙ ΚΕΝΟ Ε3 Π.Χ. 1_95 CATEGORY
                                     Else ' 3/4/23 ---------------- ΠΑΙΡΝΕΙ ΤΟ Ε3  ΑΠΟ ΤΟ ΠΑΡΑΣΤΑΤΙΚΟ
 
                                         Dim E3type As String
 
-690                                     If F_E3_APOKATHG_EID = 1 Then E3type = FkatE3Esod(eggtim("kathgoria")) Else E3type = Split(ctypos, ";")(1)
+690                                     If F_E3_APOKATHG_EID = 1 Then E3type = FkatE3Esod(EGGTIM("kathgoria")) Else E3type = Split(ctypos, ";")(1)
 
                                            MclassificationType = E3type
 692                                     Set elem3Field = docStock.createElement("n1:classificationType"): elem3Field.Text = MclassificationType: elem2Field.appendChild elem3Field
                                     End If
 
                                     ' κατηγορια απο το "Κατηγορία έιδους"
-                                    MclassificationCategory = IIf(isDiakin = 2, "category3", fKatEsod(eggtim("kathgoria")))
+                                    MclassificationCategory = IIf(isDiakin = 2, "category3", fKatEsod(EGGTIM("kathgoria")))
 694                                 Set elem3Field = docStock.createElement("n1:classificationCategory"): elem3Field.Text = MclassificationCategory: elem2Field.appendChild elem3Field
 
                                 End If
@@ -8184,10 +8188,10 @@ Public Function ToXMLsub(ByVal noask As Integer, _
 700                         .appendChild elemField
 
                             '25-7
-                            Gdb.Execute "UPDATE EGGTIM SET CLASSIFICATIONTYPE='" + MclassificationType + "',CLASSIFICATIONCATEGORY='" + MclassificationCategory + "' WHERE ID=" + str(eggtim("ID"))
+                            Gdb.Execute "UPDATE EGGTIM SET CLASSIFICATIONTYPE='" + MclassificationType + "',CLASSIFICATIONCATEGORY='" + MclassificationCategory + "' WHERE ID=" + str(EGGTIM("ID"))
 
                         
-702                         eggtim.MoveNext
+702                         EGGTIM.MoveNext
                             'Next
                         Loop
 
@@ -8423,7 +8427,7 @@ Public Function ToXMLsub(ByVal noask As Integer, _
 
 904                 .appendChild invoice
                 
-906                 eggtim.Close
+906                 EGGTIM.Close
                 
 908                 SQLDT.MoveNext
                 Loop
@@ -12799,12 +12803,12 @@ Private Sub update_sql_from_dbf(arxeio As String)
         
         '  On Error GoTo 0
 
-108     DATA1.DatabaseName = "C:\LAGEURO" ' Text1.Text
+108     Data1.DatabaseName = "C:\LAGEURO" ' Text1.Text
 
-110     DATA1.RecordSource = "SELECT * FROM PEL WHERE EIDOS='e' ORDER BY KOD DESC"
-112     DATA1.Refresh
+110     Data1.RecordSource = "SELECT * FROM PEL WHERE EIDOS='e' ORDER BY KOD DESC"
+112     Data1.Refresh
 
-114     Set rDBF = DATA1.Recordset
+114     Set rDBF = Data1.Recordset
 
 116     Label1.Caption = arxeio + " " + Format(rDBF.RecordCount, "######")
         ' sql.Execute "DELETE FROM " + arxeio
@@ -13304,7 +13308,7 @@ Public Function ToJason(ByVal noask As Integer, _
                     '    MsgBox (" ΠΡΟΒΛΗΜΑ ΣΤΟ ΠΑΡΑΣΤΑΤΙΚΟ " + sqldt(0)("ATIM").ToString)
                     '  End If
 
-                    Dim eggtim As New ADODB.Recordset
+                    Dim EGGTIM As New ADODB.Recordset
 
 228                 Me.Caption = "ΠΑΡΑΣΤΑΤΙΚΑ " + str(I + 1)
                 
@@ -13326,7 +13330,7 @@ Public Function ToJason(ByVal noask As Integer, _
 234                 C56 = "SELECT  KODE,ONOMA,POSO,CONVERT(INTEGER,ISNULL(KATHGORIA,'1') ) AS KATHGORIA, CONVERT(INTEGER,G.FPA) AS FPA,ROUND((ISNULL(KAU_AJIA,0)),2) AS KAU_AJIA,ROUND((ISNULL(MIK_AJIA,0)),2) AS MIK_AJIA, ISNULL(D.APALLFPA,0) AS APAL,ISNULL(D.CPV,'') AS CPV,ISNULL(G.ONOMA,'') AS ONOMA,ISNULL(G.MONA,'ΤΕΜ') AS MONA,G.ID AS ID "
 236                 C56 = C56 & " FROM EGGTIM G  INNER JOIN EID D  ON G.KODE=D.KOD "
 238                 C56 = C56 & " WHERE POSO<>0  " + exei_axia + "  and ID_NUM=" & str(SQLDT("ID_NUM"))
-240                 eggtim.Open C56, Gdb, adOpenDynamic, adLockOptimistic
+240                 EGGTIM.Open C56, Gdb, adOpenDynamic, adLockOptimistic
 
                     ' ΠΡΟΣΟΧΗ ΟΧΙ ΓΙΑ ΠΑΡΟΧΟ
 242                 If fMydataFromEID1 = 1 Then  'ΕΝΗΜΕΡΩΣΗ ΑΠΟ ΚΑΤΗΓΟΡΙΑ ΕΙΔΩΝ
@@ -13355,15 +13359,15 @@ Public Function ToJason(ByVal noask As Integer, _
 
 246                 SUM_MIK2 = 0
 
-248                 Do While Not eggtim.EOF
-250                     suma_kathg = suma_kathg + eggtim!kau_ajia
-252                     SUM_MIK2 = SUM_MIK2 + eggtim!MIK_AJIA
-254                     eggtim.MoveNext
+248                 Do While Not EGGTIM.EOF
+250                     suma_kathg = suma_kathg + EGGTIM!kau_ajia
+252                     SUM_MIK2 = SUM_MIK2 + EGGTIM!MIK_AJIA
+254                     EGGTIM.MoveNext
                     Loop
 
 256                 SUM_MIK2 = GGET_NVALUE("SELECT SUM(MIK_AJIA) FROM EGGTIM WHERE ID_NUM=" + str(SQLDT("ID_NUM")))
 
-258                 eggtim.MoveFirst
+258                 EGGTIM.MoveFirst
                 
                     'Dim DUM As New DataTable
 260                 F_ID_NUMS(I + 1) = SQLDT("ID_NUM") ' ' ΑΠΟΘΗΚΕΥΕΙ ΤΑ ID_NUM ΓΙΑ ΝΑ ΤΑ ΘΥΜΑΤΑΙ ΟΤΑΝ ΕΡΘΕΙ Η ΑΠΑΝΤΗΣΗ ΑΠΟ ΑΑΔΕ
@@ -14310,19 +14314,19 @@ Public Function ToJason(ByVal noask As Integer, _
                         Dim MclassificationCategory, MclassificationType As String
 
                         '====================================================================================================================
-654                     Do While Not eggtim.EOF
+654                     Do While Not EGGTIM.EOF
                             'For n = 1 To 3 ' SEIRES TIMOLOGIOY
 656                         L = L + 1
 
                             Dim AJ As Double
 
-658                         If IsNull(eggtim("KAU_AJIA")) Then
+658                         If IsNull(EGGTIM("KAU_AJIA")) Then
 660                             AJ = 0
                             Else
-662                             AJ = eggtim("KAU_AJIA")  ' Math.Round(EGGTIM(L)("POSO") * EGGTIM(L)("TIMM") * (1 - EGGTIM(L)("EKPT") / 100), 2)
+662                             AJ = EGGTIM("KAU_AJIA")  ' Math.Round(EGGTIM(L)("POSO") * EGGTIM(L)("TIMM") * (1 - EGGTIM(L)("EKPT") / 100), 2)
                             End If
 
-664                         SumEsodExod(eggtim("KATHGORIA")) = SumEsodExod(eggtim("KATHGORIA")) + AJ
+664                         SumEsodExod(EGGTIM("KATHGORIA")) = SumEsodExod(EGGTIM("KATHGORIA")) + AJ
 
                             Dim VAT As String
 
@@ -14335,13 +14339,13 @@ Public Function ToJason(ByVal noask As Integer, _
                             '7 ’νευ Φ.Π.Α. 0%
                             '8 Εγγραφές χωρίς ΦΠΑ  (πχ Μισθοδοσία, Αποσβέσεις)
                             
-666                         VAT = Format(antFPA(eggtim("FPA")), "0")
+666                         VAT = Format(antFPA(EGGTIM("FPA")), "0")
 668                         SYN_KAU = SYN_KAU + AJ
 
-670                         If eggtim("FPA") = 5 Then
+670                         If EGGTIM("FPA") = 5 Then
 672                             fpaRow = 0
                             Else
-674                             fpaRow = eggtim("MIK_AJIA") - eggtim("KAU_AJIA")
+674                             fpaRow = EGGTIM("MIK_AJIA") - EGGTIM("KAU_AJIA")
 
 676                             If fpaRow > 0 And OK_DIFF = 0 Then
 678                                 fpaRow = fpaRow + DIFF_FPA
@@ -14371,9 +14375,9 @@ Public Function ToJason(ByVal noask As Integer, _
                             End If
                            
 702                         SJ = SJ + Chr(13) + ",""recType"":0"
-704                         SJ = SJ + Chr(13) + ",""quantity"":" + Replace(Format(Round(eggtim("POSO"), 2), "#####0.00"), ",", ".") ' Replace(str(EGGTIM("POSO")), ",", ".")
+704                         SJ = SJ + Chr(13) + ",""quantity"":" + Replace(Format(Round(EGGTIM("POSO"), 2), "#####0.00"), ",", ".") ' Replace(str(EGGTIM("POSO")), ",", ".")
 
-                            m_onoma = Replace(eggtim("onoma"), """", "`")
+                            m_onoma = Replace(EGGTIM("onoma"), """", "`")
                             'm_onoma = Replace(m_onoma, "\", "/")
                             m_onoma = CLearstring(m_onoma)
                            '  m_onoma = Replace(m_onoma, Chr(13), "")
@@ -14390,7 +14394,7 @@ Public Function ToJason(ByVal noask As Integer, _
 
                             If m_is_benzinadiko = 1 Then
                                 ' newitem(NEGG).fuelCode = EGGTIM.rows(NEGG)("KODE") ' 30 ' "ITEMCODE"
-                                SJ = SJ + Chr(13) + ",""fuelCode"":" + eggtim("KODE")
+                                SJ = SJ + Chr(13) + ",""fuelCode"":" + EGGTIM("KODE")
                             End If
 
 712                         Dim FPAUBL As String: FPAUBL = GGET_CVALUE("Select ISNULL(C2,'') AS UBL FROM PINAKES  WHERE TYPOS=1 AND N1=" + VAT)
@@ -14411,7 +14415,7 @@ Public Function ToJason(ByVal noask As Integer, _
                             'newitem(NEGG).vatPercent = IIf(VAT = 1, 24, IIf(VAT = 2, 13, IIf(VAT = 3, 6, IIf(VAT = 4, 17, IIf(VAT = 5, 9, IIf(VAT = 6, 4, 0))))))
                             ' newitem(NEGG).MeasurementUnit = 1
                           
-                            Dim monada As String: monada = eggtim("MONA")
+                            Dim monada As String: monada = EGGTIM("MONA")
 
                             Dim Unitmy As String
 
@@ -14424,7 +14428,7 @@ Public Function ToJason(ByVal noask As Integer, _
 728
 
 730                         If Len(monada) < 2 Then
-732                             MsgBox ("9382.ΔΕΝ ΕΧΩ MON.MET  ΣΕΙΡΑ " + str(NEGG) + "--" + eggtim("ONOMA"))
+732                             MsgBox ("9382.ΔΕΝ ΕΧΩ MON.MET  ΣΕΙΡΑ " + str(NEGG) + "--" + EGGTIM("ONOMA"))
 734                             ToJasonSub = 0
 
                                 Exit Function
@@ -14443,7 +14447,7 @@ Public Function ToJason(ByVal noask As Integer, _
                             End If
 
 744                         If Len(UNITUBL) = 0 Then
-746                             MsgBox ("9389.ΔΕΝ ΕΧΩ MON.MET  UBL ΣΕΙΡΑ ? " + str(NEGG) + "--" + eggtim("ONOMA"))
+746                             MsgBox ("9389.ΔΕΝ ΕΧΩ MON.MET  UBL ΣΕΙΡΑ ? " + str(NEGG) + "--" + EGGTIM("ONOMA"))
 748                             ToJasonSub = 0
 
                                 Exit Function
@@ -14459,12 +14463,12 @@ Public Function ToJason(ByVal noask As Integer, _
 
 754                         SJ = SJ + Chr(13) + ",""totalValue"":" + Replace(Format(Round(AJ + fpaRow, 2), "#####0.00"), ",", ".")
 
-756                         SJ = SJ + Chr(13) + ", ""cpvCode"":""" + eggtim("CPV") + """"
+756                         SJ = SJ + Chr(13) + ", ""cpvCode"":""" + EGGTIM("CPV") + """"
 
                             '-------------------------------------------------------------------------------
-758                         If Len(eggtim("CPV")) = 0 Then
+758                         If Len(EGGTIM("CPV")) = 0 Then
 760                             If IS_B2G = 1 Then
-762                                 MsgBox ("9405.ΔΕΝ ΕΧΩ CPV ΣΤΟ  " + eggtim("ONOMA"))
+762                                 MsgBox ("9405.ΔΕΝ ΕΧΩ CPV ΣΤΟ  " + EGGTIM("ONOMA"))
 764                                 ToJasonSub = 0
 
                                     Exit Function
@@ -14484,7 +14488,7 @@ Public Function ToJason(ByVal noask As Integer, _
 772                                 mAPAL = str(SQLDT("APALAGIFPA"))
                                 Else
 
-774                                 If eggtim("apal") = 0 Then mAPAL = str(SQLDT("APALAGIFPA")) Else mAPAL = str(eggtim("apal"))
+774                                 If EGGTIM("apal") = 0 Then mAPAL = str(SQLDT("APALAGIFPA")) Else mAPAL = str(EGGTIM("apal"))
                                 End If
 
 776                             If Val(mAPAL) = 99 Then
@@ -14567,13 +14571,13 @@ Public Function ToJason(ByVal noask As Integer, _
 
                                 Else
                             
-832                                 If eggtim("kathgoria") = 8 Or Len(Trim(Split(ctypos, ";")(1))) = 0 Or fKatEsod(eggtim("kathgoria")) = "category1_95" Then ' εγγυοδοσια Ή ΕΧΕΙ ΚΕΝΟ Ε3 Π.Χ. 1_95 CATEGORY
+832                                 If EGGTIM("kathgoria") = 8 Or Len(Trim(Split(ctypos, ";")(1))) = 0 Or fKatEsod(EGGTIM("kathgoria")) = "category1_95" Then ' εγγυοδοσια Ή ΕΧΕΙ ΚΕΝΟ Ε3 Π.Χ. 1_95 CATEGORY
                                     Else ' 3/4/23 ---------------- ΠΑΙΡΝΕΙ ΤΟ Ε3  ΑΠΟ ΤΟ ΠΑΡΑΣΤΑΤΙΚΟ
 
                                         Dim E3type As String
 
 834                                     If F_E3_APOKATHG_EID = 1 Then
-836                                         E3type = FkatE3Esod(eggtim("kathgoria"))
+836                                         E3type = FkatE3Esod(EGGTIM("kathgoria"))
                                         Else
 838                                         E3type = Split(ctypos, ";")(1)
                                         End If
@@ -14589,7 +14593,7 @@ Public Function ToJason(ByVal noask As Integer, _
 
                                     'newitem(NEGG).classificationCategory = fKatEsod(EGGTIM.Rows(NEGG)("kathgoria"))
                                     
-                                    MclassificationCategory = IIf(isDiakin = 2, "category3", fKatEsod(eggtim("kathgoria")))
+                                    MclassificationCategory = IIf(isDiakin = 2, "category3", fKatEsod(EGGTIM("kathgoria")))
 846                                 SJ = SJ + Chr(13) + ",""classificationCategory"":""" + MclassificationCategory + """"
 
                                 End If
@@ -14601,9 +14605,9 @@ Public Function ToJason(ByVal noask As Integer, _
 852                         ' .appendChild elemField
 854                         SJ = SJ + Chr(13) + "}" ' εδω κλεινει η σειρα=============================================
 
-                            Gdb.Execute "UPDATE EGGTIM SET CLASSIFICATIONTYPE='" + MclassificationType + "',CLASSIFICATIONCATEGORY='" + MclassificationCategory + "' WHERE ID=" + str(eggtim("ID"))
+                            Gdb.Execute "UPDATE EGGTIM SET CLASSIFICATIONTYPE='" + MclassificationType + "',CLASSIFICATIONCATEGORY='" + MclassificationCategory + "' WHERE ID=" + str(EGGTIM("ID"))
 
-856                         eggtim.MoveNext
+856                         EGGTIM.MoveNext
                             'Next
                         Loop
 
@@ -15065,7 +15069,7 @@ Public Function ToJason(ByVal noask As Integer, _
 
 1120                ' .appendChild invoice
                 
-1122                eggtim.Close
+1122                EGGTIM.Close
 
                     ' End If  'pos=1
                     

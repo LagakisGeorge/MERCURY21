@@ -1,11 +1,11 @@
 VERSION 5.00
 Object = "{CCA214C0-DFEB-4C91-9F0D-2665F77F6E23}#1.2#0"; "IDAutomationLinear.dll"
-Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "MSFLXGRD.OCX"
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
-Object = "{65E121D4-0C60-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCHRT20.OCX"
+Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "msflxgrd.ocx"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
+Object = "{65E121D4-0C60-11D2-A9FC-0000F8754DA1}#2.0#0"; "mschrt20.ocx"
 Object = "{CDE57A40-8B86-11D0-B3C6-00A0C90AEA82}#1.0#0"; "MSDATGRD.OCX"
-Object = "{0ECD9B60-23AA-11D0-B351-00A0C9055D8E}#6.0#0"; "MSHFLXGD.OCX"
+Object = "{0ECD9B60-23AA-11D0-B351-00A0C9055D8E}#6.0#0"; "mshflxgd.ocx"
 Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
 Object = "{562E3E04-2C31-4ECE-83F4-4017EEE51D40}#8.0#0"; "todg8.ocx"
 Begin VB.Form APOT2 
@@ -981,33 +981,33 @@ Begin VB.Form APOT2
       TabCaption(0)   =   "0.Προμηθ./ελαχ.στόκ"
       TabPicture(0)   =   "APOT2.frx":0021
       Tab(0).ControlEnabled=   0   'False
-      Tab(0).Control(0)=   "efk"
-      Tab(0).Control(1)=   "litra"
-      Tab(0).Control(2)=   "LTI2"
-      Tab(0).Control(3)=   "lti3"
-      Tab(0).Control(4)=   "PROMPOL"
-      Tab(0).Control(5)=   "Text1(18)"
-      Tab(0).Control(6)=   "Text1(17)"
-      Tab(0).Control(7)=   "exoda"
-      Tab(0).Control(8)=   "Text1(15)"
-      Tab(0).Control(9)=   "Text1(10)"
-      Tab(0).Control(10)=   "Text1(7)"
-      Tab(0).Control(11)=   "Text1(8)"
-      Tab(0).Control(12)=   "Text1(9)"
+      Tab(0).Control(0)=   "Label1(15)"
+      Tab(0).Control(1)=   "Label1(16)"
+      Tab(0).Control(2)=   "Label1(17)"
+      Tab(0).Control(3)=   "Label1(18)"
+      Tab(0).Control(4)=   "Label2"
+      Tab(0).Control(5)=   "Label1(24)"
+      Tab(0).Control(6)=   "Label3"
+      Tab(0).Control(7)=   "Label1(28)"
+      Tab(0).Control(8)=   "Label1(29)"
+      Tab(0).Control(9)=   "Label7"
+      Tab(0).Control(10)=   "lbLTI2"
+      Tab(0).Control(11)=   "lblLTI3"
+      Tab(0).Control(12)=   "Label8"
       Tab(0).Control(13)=   "Label9"
-      Tab(0).Control(14)=   "Label8"
-      Tab(0).Control(15)=   "lblLTI3"
-      Tab(0).Control(16)=   "lbLTI2"
-      Tab(0).Control(17)=   "Label7"
-      Tab(0).Control(18)=   "Label1(29)"
-      Tab(0).Control(19)=   "Label1(28)"
-      Tab(0).Control(20)=   "Label3"
-      Tab(0).Control(21)=   "Label1(24)"
-      Tab(0).Control(22)=   "Label2"
-      Tab(0).Control(23)=   "Label1(18)"
-      Tab(0).Control(24)=   "Label1(17)"
-      Tab(0).Control(25)=   "Label1(16)"
-      Tab(0).Control(26)=   "Label1(15)"
+      Tab(0).Control(14)=   "Text1(9)"
+      Tab(0).Control(15)=   "Text1(8)"
+      Tab(0).Control(16)=   "Text1(7)"
+      Tab(0).Control(17)=   "Text1(10)"
+      Tab(0).Control(18)=   "Text1(15)"
+      Tab(0).Control(19)=   "exoda"
+      Tab(0).Control(20)=   "Text1(17)"
+      Tab(0).Control(21)=   "Text1(18)"
+      Tab(0).Control(22)=   "PROMPOL"
+      Tab(0).Control(23)=   "lti3"
+      Tab(0).Control(24)=   "LTI2"
+      Tab(0).Control(25)=   "litra"
+      Tab(0).Control(26)=   "efk"
       Tab(0).ControlCount=   27
       TabCaption(1)   =   "1.Γραφική παράσταση"
       TabPicture(1)   =   "APOT2.frx":003D
@@ -1017,18 +1017,18 @@ Begin VB.Form APOT2
       TabCaption(2)   =   "2.Παράμετροι Λογιστ."
       TabPicture(2)   =   "APOT2.frx":0059
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "discountOption"
-      Tab(2).Control(1)=   "apallagesFPA"
-      Tab(2).Control(2)=   "ONO2"
-      Tab(2).Control(3)=   "timokat"
-      Tab(2).Control(4)=   "DataGrid2"
-      Tab(2).Control(5)=   "Text1(12)"
-      Tab(2).Control(6)=   "Text1(11)"
-      Tab(2).Control(7)=   "Label11"
-      Tab(2).Control(8)=   "lblΑπαλλαγήΦΠΑ"
-      Tab(2).Control(9)=   "Label4"
-      Tab(2).Control(10)=   "Label1(20)"
-      Tab(2).Control(11)=   "Label1(19)"
+      Tab(2).Control(0)=   "Label1(19)"
+      Tab(2).Control(1)=   "Label1(20)"
+      Tab(2).Control(2)=   "Label4"
+      Tab(2).Control(3)=   "lblΑπαλλαγήΦΠΑ"
+      Tab(2).Control(4)=   "Label11"
+      Tab(2).Control(5)=   "Text1(11)"
+      Tab(2).Control(6)=   "Text1(12)"
+      Tab(2).Control(7)=   "DataGrid2"
+      Tab(2).Control(8)=   "timokat"
+      Tab(2).Control(9)=   "ONO2"
+      Tab(2).Control(10)=   "apallagesFPA"
+      Tab(2).Control(11)=   "discountOption"
       Tab(2).ControlCount=   12
       TabCaption(3)   =   "3.Κινήσεις κατα μήνα"
       TabPicture(3)   =   "APOT2.frx":0075
@@ -1038,18 +1038,18 @@ Begin VB.Form APOT2
       TabCaption(4)   =   "4.Υπόλοιπα κατά Αποθ."
       TabPicture(4)   =   "APOT2.frx":0091
       Tab(4).ControlEnabled=   0   'False
-      Tab(4).Control(0)=   "MSHFlexGrid1"
+      Tab(4).Control(0)=   "Label5"
       Tab(4).Control(1)=   "Label6"
-      Tab(4).Control(2)=   "Label5"
+      Tab(4).Control(2)=   "MSHFlexGrid1"
       Tab(4).ControlCount=   3
       TabCaption(5)   =   "5.BARCODES"
       TabPicture(5)   =   "APOT2.frx":00AD
       Tab(5).ControlEnabled=   0   'False
-      Tab(5).Control(0)=   "Adodc2"
-      Tab(5).Control(1)=   "Command11"
+      Tab(5).Control(0)=   "DataGrid1"
+      Tab(5).Control(1)=   "Text3"
       Tab(5).Control(2)=   "Command10"
-      Tab(5).Control(3)=   "Text3"
-      Tab(5).Control(4)=   "DataGrid1"
+      Tab(5).Control(3)=   "Command11"
+      Tab(5).Control(4)=   "Adodc2"
       Tab(5).ControlCount=   5
       TabCaption(6)   =   "6.Κίνηση περισυνή"
       TabPicture(6)   =   "APOT2.frx":00C9
@@ -2335,7 +2335,7 @@ Begin VB.Form APOT2
       DataToEncode    =   ""
       Orientation     =   0
       BarHeight       =   1
-      NarrowBarWidth  =   0,03
+      NarrowBarWidth  =   0.03
       Wide2NarrowRatio=   2
       AddCheckDigit   =   1
       AddCheckDigitToText=   0
@@ -2345,8 +2345,8 @@ Begin VB.Form APOT2
       ShowText        =   0
       CodabarStartCharacter=   "A"
       CodabarStopCharacter=   "B"
-      LeftMarginCM    =   0,2
-      TopMarginCM     =   0,2
+      LeftMarginCM    =   0.2
+      TopMarginCM     =   0.2
       SupplementToEncode=   ""
    End
    Begin ATLCONTROLLibCtl.BarCode BarCode3 
@@ -2374,7 +2374,7 @@ Begin VB.Form APOT2
       DataToEncode    =   "123456789012"
       Orientation     =   0
       BarHeight       =   1
-      NarrowBarWidth  =   0,03
+      NarrowBarWidth  =   0.03
       Wide2NarrowRatio=   2
       AddCheckDigit   =   1
       AddCheckDigitToText=   0
@@ -2384,8 +2384,8 @@ Begin VB.Form APOT2
       ShowText        =   1
       CodabarStartCharacter=   "A"
       CodabarStopCharacter=   "B"
-      LeftMarginCM    =   0,2
-      TopMarginCM     =   0,2
+      LeftMarginCM    =   0.2
+      TopMarginCM     =   0.2
       SupplementToEncode=   ""
    End
    Begin ATLCONTROLLibCtl.BarCode BarCode2 
@@ -2413,7 +2413,7 @@ Begin VB.Form APOT2
       DataToEncode    =   "123456789012"
       Orientation     =   0
       BarHeight       =   1
-      NarrowBarWidth  =   0,03
+      NarrowBarWidth  =   0.03
       Wide2NarrowRatio=   2
       AddCheckDigit   =   1
       AddCheckDigitToText=   0
@@ -2423,8 +2423,8 @@ Begin VB.Form APOT2
       ShowText        =   1
       CodabarStartCharacter=   "A"
       CodabarStopCharacter=   "B"
-      LeftMarginCM    =   0,2
-      TopMarginCM     =   0,2
+      LeftMarginCM    =   0.2
+      TopMarginCM     =   0.2
       SupplementToEncode=   ""
    End
    Begin ATLCONTROLLibCtl.BarCode BarCode1 
@@ -2452,7 +2452,7 @@ Begin VB.Form APOT2
       DataToEncode    =   "0940"
       Orientation     =   0
       BarHeight       =   1
-      NarrowBarWidth  =   0,03
+      NarrowBarWidth  =   0.03
       Wide2NarrowRatio=   2
       AddCheckDigit   =   1
       AddCheckDigitToText=   0
@@ -2462,8 +2462,8 @@ Begin VB.Form APOT2
       ShowText        =   1
       CodabarStartCharacter=   "A"
       CodabarStopCharacter=   "B"
-      LeftMarginCM    =   0,2
-      TopMarginCM     =   0,2
+      LeftMarginCM    =   0.2
+      TopMarginCM     =   0.2
       SupplementToEncode=   ""
    End
    Begin VB.Label PROTEIN 
