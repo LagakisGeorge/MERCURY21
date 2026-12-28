@@ -5,20 +5,20 @@ Object = "{0D452EE1-E08F-101A-852E-02608C4D0BB4}#2.0#0"; "FM20.DLL"
 Begin VB.Form BOHU2 
    BackColor       =   &H00FF0000&
    Caption         =   "Παραμ.Προγράμματος"
-   ClientHeight    =   8610
+   ClientHeight    =   11790
    ClientLeft      =   60
    ClientTop       =   345
-   ClientWidth     =   15720
+   ClientWidth     =   18315
    LinkTopic       =   "Form1"
    MDIChild        =   -1  'True
-   ScaleHeight     =   8610
-   ScaleWidth      =   15720
+   ScaleHeight     =   11790
+   ScaleWidth      =   18315
    WindowState     =   2  'Maximized
    Begin VB.CommandButton Command1 
       BackColor       =   &H0080FF80&
       Caption         =   "Αποθήκευση-Εξοδος"
       Height          =   735
-      Left            =   9120
+      Left            =   8520
       Style           =   1  'Graphical
       TabIndex        =   29
       Top             =   5400
@@ -81,57 +81,65 @@ Begin VB.Form BOHU2
       Tab(0).Control(19).Enabled=   0   'False
       Tab(0).Control(20)=   "Image2"
       Tab(0).Control(20).Enabled=   0   'False
-      Tab(0).Control(21)=   "Text12(21)"
+      Tab(0).Control(21)=   "Image3"
       Tab(0).Control(21).Enabled=   0   'False
-      Tab(0).Control(22)=   "epitr_fpa"
+      Tab(0).Control(22)=   "Label34"
       Tab(0).Control(22).Enabled=   0   'False
-      Tab(0).Control(23)=   "pict_timol(0)"
+      Tab(0).Control(23)=   "Label35"
       Tab(0).Control(23).Enabled=   0   'False
-      Tab(0).Control(24)=   "pict_posot(0)"
+      Tab(0).Control(24)=   "Text12(21)"
       Tab(0).Control(24).Enabled=   0   'False
-      Tab(0).Control(25)=   "pict_ekpt(0)"
+      Tab(0).Control(25)=   "epitr_fpa"
       Tab(0).Control(25).Enabled=   0   'False
-      Tab(0).Control(26)=   "pel_ono"
+      Tab(0).Control(26)=   "pict_timol(0)"
       Tab(0).Control(26).Enabled=   0   'False
-      Tab(0).Control(27)=   "pel_die"
+      Tab(0).Control(27)=   "pict_posot(0)"
       Tab(0).Control(27).Enabled=   0   'False
-      Tab(0).Control(28)=   "pel_epa"
+      Tab(0).Control(28)=   "pict_ekpt(0)"
       Tab(0).Control(28).Enabled=   0   'False
-      Tab(0).Control(29)=   "enarxh"
+      Tab(0).Control(29)=   "pel_ono"
       Tab(0).Control(29).Enabled=   0   'False
-      Tab(0).Control(30)=   "Lhxh"
+      Tab(0).Control(30)=   "pel_die"
       Tab(0).Control(30).Enabled=   0   'False
-      Tab(0).Control(31)=   "MAFM"
+      Tab(0).Control(31)=   "pel_epa"
       Tab(0).Control(31).Enabled=   0   'False
-      Tab(0).Control(32)=   "MYDATAPASSW"
+      Tab(0).Control(32)=   "enarxh"
       Tab(0).Control(32).Enabled=   0   'False
-      Tab(0).Control(33)=   "mydataIsDemo"
+      Tab(0).Control(33)=   "Lhxh"
       Tab(0).Control(33).Enabled=   0   'False
-      Tab(0).Control(34)=   "Check1"
+      Tab(0).Control(34)=   "MAFM"
       Tab(0).Control(34).Enabled=   0   'False
-      Tab(0).Control(35)=   "myDataFromEID1"
+      Tab(0).Control(35)=   "MYDATAPASSW"
       Tab(0).Control(35).Enabled=   0   'False
-      Tab(0).Control(36)=   "afm_doy"
+      Tab(0).Control(36)=   "mydataIsDemo"
       Tab(0).Control(36).Enabled=   0   'False
-      Tab(0).Control(37)=   "MYDATAUSER"
+      Tab(0).Control(37)=   "Check1"
       Tab(0).Control(37).Enabled=   0   'False
-      Tab(0).Control(38)=   "mplafon(0)"
+      Tab(0).Control(38)=   "myDataFromEID1"
       Tab(0).Control(38).Enabled=   0   'False
-      Tab(0).Control(39)=   "telpel"
+      Tab(0).Control(39)=   "afm_doy"
       Tab(0).Control(39).Enabled=   0   'False
-      Tab(0).Control(40)=   "PELARIT"
+      Tab(0).Control(40)=   "MYDATAUSER"
       Tab(0).Control(40).Enabled=   0   'False
-      Tab(0).Control(41)=   "PELPOL"
+      Tab(0).Control(41)=   "mplafon(0)"
       Tab(0).Control(41).Enabled=   0   'False
-      Tab(0).Control(42)=   "PELTK"
+      Tab(0).Control(42)=   "telpel"
       Tab(0).Control(42).Enabled=   0   'False
-      Tab(0).Control(43)=   "GGPS"
+      Tab(0).Control(43)=   "PELARIT"
       Tab(0).Control(43).Enabled=   0   'False
-      Tab(0).Control(44)=   "qrcode"
+      Tab(0).Control(44)=   "PELPOL"
       Tab(0).Control(44).Enabled=   0   'False
-      Tab(0).Control(45)=   "Picture1"
+      Tab(0).Control(45)=   "PELTK"
       Tab(0).Control(45).Enabled=   0   'False
-      Tab(0).ControlCount=   46
+      Tab(0).Control(46)=   "GGPS"
+      Tab(0).Control(46).Enabled=   0   'False
+      Tab(0).Control(47)=   "qrcode"
+      Tab(0).Control(47).Enabled=   0   'False
+      Tab(0).Control(48)=   "Picture1"
+      Tab(0).Control(48).Enabled=   0   'False
+      Tab(0).Control(49)=   "Picture2"
+      Tab(0).Control(49).Enabled=   0   'False
+      Tab(0).ControlCount=   50
       TabCaption(1)   =   "Παράμετροι Αποθήκης"
       TabPicture(1)   =   "bohu2.frx":001C
       Tab(1).ControlEnabled=   0   'False
@@ -196,23 +204,33 @@ Begin VB.Form BOHU2
       Tab(5).Control(8)=   "Label27"
       Tab(5).Control(9)=   "Label26"
       Tab(5).ControlCount=   10
+      Begin VB.PictureBox Picture2 
+         Height          =   1695
+         Left            =   10920
+         ScaleHeight     =   1635
+         ScaleWidth      =   1995
+         TabIndex        =   90
+         TabStop         =   0   'False
+         Top             =   6000
+         Width           =   2055
+      End
       Begin VB.PictureBox Picture1 
-         Height          =   2055
-         Left            =   10080
-         ScaleHeight     =   1995
-         ScaleWidth      =   2595
+         Height          =   1575
+         Left            =   10920
+         ScaleHeight     =   1515
+         ScaleWidth      =   1995
          TabIndex        =   89
          TabStop         =   0   'False
-         Top             =   3120
-         Width           =   2655
+         Top             =   3480
+         Width           =   2055
       End
       Begin VB.CommandButton qrcode 
-         Caption         =   "Command2"
-         Height          =   360
+         Caption         =   "κωδικοι myData se QRCODE"
+         Height          =   600
          Left            =   8280
          TabIndex        =   88
          Top             =   6840
-         Width           =   990
+         Width           =   1575
       End
       Begin VB.TextBox userpos 
          Height          =   375
@@ -493,7 +511,7 @@ Begin VB.Form BOHU2
          _ExtentY        =   661
          _Version        =   393216
          Enabled         =   0   'False
-         Format          =   209125377
+         Format          =   355467265
          CurrentDate     =   37735
       End
       Begin MSComCtl2.DTPicker enarxh 
@@ -505,7 +523,7 @@ Begin VB.Form BOHU2
          _ExtentX        =   2990
          _ExtentY        =   661
          _Version        =   393216
-         Format          =   209125377
+         Format          =   355467265
          CurrentDate     =   37735
       End
       Begin VB.TextBox pel_epa 
@@ -627,9 +645,32 @@ Begin VB.Form BOHU2
          Top             =   4080
          Width           =   1245
       End
+      Begin VB.Label Label35 
+         Caption         =   "ΚΛΕΙΔΙ"
+         Height          =   255
+         Left            =   10920
+         TabIndex        =   92
+         Top             =   5640
+         Width           =   1935
+      End
+      Begin VB.Label Label34 
+         Caption         =   "USER"
+         Height          =   255
+         Left            =   10920
+         TabIndex        =   91
+         Top             =   3120
+         Width           =   1455
+      End
+      Begin MSForms.Image Image3 
+         Height          =   1335
+         Left            =   1080
+         Top             =   6240
+         Width           =   2055
+         Size            =   "3625;2355"
+      End
       Begin MSForms.Image Image2 
          Height          =   1335
-         Left            =   10200
+         Left            =   4800
          Top             =   6240
          Width           =   2055
          Size            =   "3625;2355"
@@ -760,7 +801,7 @@ Begin VB.Form BOHU2
          Alignment       =   2  'Center
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "ΚΩΔ.MYDATA"
+         Caption         =   "ΚΛΕΙΔΙ.MYDATA"
          BeginProperty Font 
             Name            =   "MS Sans Serif"
             Size            =   8.25
@@ -771,10 +812,10 @@ Begin VB.Form BOHU2
             Strikethrough   =   0   'False
          EndProperty
          Height          =   195
-         Left            =   945
+         Left            =   855
          TabIndex        =   60
          Top             =   4680
-         Width           =   1215
+         Width           =   1395
       End
       Begin VB.Label Label10 
          Alignment       =   2  'Center
@@ -1609,10 +1650,19 @@ End Sub
 Private Sub qrcode_Click()
 Dim CURL As String
 CURL = MYDATAPASSW.Text
-184     Set Image2.Picture = QRCodegenBarcode(CURL)
-186     Picture1.Picture = QRCodegenBarcode(CURL, 0, QRCodegenEcc_LOW, 1, 40, , , 500) ' Edited by Saturnian
-188     Clipboard.Clear ' Edited by Saturnian
-190     Clipboard.SetData QRCodegenBarcode(CURL, 0, QRCodegenEcc_LOW, 1, 40, , , 500) ' Edited by Saturnian
-192     SavePicture Picture1.Picture, "C:\MERCVB\FOTOptest.BMP"
+184   '  Set Image2.Picture = QRCodegenBarcode(CURL)
+186     Picture2.Picture = QRCodegenBarcode(CURL, 0, QRCodegenEcc_LOW, 1, 40, , , 500) ' Edited by Saturnian
+188    ' Clipboard.Clear ' Edited by Saturnian
+190    ' Clipboard.SetData QRCodegenBarcode(CURL, 0, QRCodegenEcc_LOW, 1, 40, , , 500) ' Edited by Saturnian
+192    ' SavePicture Picture2.Picture, "C:\MERCVB\FOTOptest.BMP"
+CURL = MYDATAUSER.Text
+    Picture1.Picture = QRCodegenBarcode(CURL, 0, QRCodegenEcc_LOW, 1, 40, , , 500) ' Edited by Saturnian
+
+
+
+
+
+
+
 
 End Sub

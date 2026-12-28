@@ -1,10 +1,10 @@
 VERSION 5.00
-Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "MSFLXGRD.OCX"
-Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "TABCTL32.OCX"
+Object = "{5E9E78A0-531B-11CF-91F6-C2863C385E30}#1.0#0"; "msflxgrd.ocx"
+Object = "{BDC217C8-ED16-11CD-956C-0000C04E4C0A}#1.1#0"; "tabctl32.ocx"
 Object = "{86CF1D34-0C5F-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCT2.OCX"
-Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "MSADODC.OCX"
+Object = "{67397AA1-7FB1-11D0-B148-00A0C922E820}#6.0#0"; "msadodc.ocx"
 Object = "{CDE57A40-8B86-11D0-B3C6-00A0C90AEA82}#1.0#0"; "MSDATGRD.OCX"
-Object = "{0ECD9B60-23AA-11D0-B351-00A0C9055D8E}#6.0#0"; "MSHFLXGD.OCX"
+Object = "{0ECD9B60-23AA-11D0-B351-00A0C9055D8E}#6.0#0"; "mshflxgd.ocx"
 Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
 Object = "{00025600-0000-0000-C000-000000000046}#4.6#0"; "crystl32.ocx"
 Object = "{562E3E04-2C31-4ECE-83F4-4017EEE51D40}#8.0#0"; "todg8.ocx"
@@ -200,21 +200,21 @@ Begin VB.Form par1
       TabCaption(1)   =   "«Ã≈—/Ÿ—¡ –—ƒ"
       TabPicture(1)   =   "par1.frx":001C
       Tab(1).ControlEnabled=   0   'False
-      Tab(1).Control(0)=   "HMERPARAD"
-      Tab(1).Control(1)=   "ORAPARAD"
-      Tab(1).Control(2)=   "LABEL30"
-      Tab(1).Control(3)=   "lbl«Ã≈—Ÿ—¡"
+      Tab(1).Control(0)=   "lbl«Ã≈—Ÿ—¡"
+      Tab(1).Control(1)=   "LABEL30"
+      Tab(1).Control(2)=   "ORAPARAD"
+      Tab(1).Control(3)=   "HMERPARAD"
       Tab(1).ControlCount=   4
       TabCaption(2)   =   "Mydata"
       TabPicture(2)   =   "par1.frx":0038
       Tab(2).ControlEnabled=   0   'False
-      Tab(2).Control(0)=   "Label27"
-      Tab(2).Control(1)=   "Label28"
-      Tab(2).Control(2)=   "LABEL31"
+      Tab(2).Control(0)=   "cmdypolo"
+      Tab(2).Control(1)=   "AJIA2PARAKR"
+      Tab(2).Control(2)=   "Combo2OnomaParak"
       Tab(2).Control(3)=   "Combo2TyposParakr"
-      Tab(2).Control(4)=   "Combo2OnomaParak"
-      Tab(2).Control(5)=   "AJIA2PARAKR"
-      Tab(2).Control(6)=   "cmdypolo"
+      Tab(2).Control(4)=   "LABEL31"
+      Tab(2).Control(5)=   "Label28"
+      Tab(2).Control(6)=   "Label27"
       Tab(2).ControlCount=   7
       Begin VB.CommandButton elegxosAFM 
          Caption         =   "≈ÎÂ„˜ÔÚ"
@@ -345,7 +345,7 @@ Begin VB.Form par1
          _Version        =   393216
          CalendarTitleBackColor=   16711680
          CalendarTrailingForeColor=   16711680
-         Format          =   93585409
+         Format          =   200867841
          CurrentDate     =   38294
       End
       Begin MSComCtl2.DTPicker ORAPARAD 
@@ -359,7 +359,7 @@ Begin VB.Form par1
          _Version        =   393216
          CalendarTitleBackColor=   16711680
          CalendarTrailingForeColor=   16711680
-         Format          =   93585410
+         Format          =   200867842
          CurrentDate     =   38294
       End
       Begin VB.Label EPOtritou 
@@ -2063,7 +2063,7 @@ Begin VB.Form par1
       _Version        =   393216
       CalendarTitleBackColor=   16711680
       CalendarTrailingForeColor=   16711680
-      Format          =   93650945
+      Format          =   200933377
       CurrentDate     =   38294
    End
    Begin MSDataGridLib.DataGrid GridPelaton 
@@ -8618,7 +8618,7 @@ Private Sub Command10_Click()
      
      PAR1.ektyp.Value = vbUnchecked
      
-     Dim m_ID(300) As Long
+     Dim M_ID(300) As Long
      Dim M_ATIM(300) As String
      Dim M_AJI(300) As Single
      
@@ -8626,7 +8626,7 @@ Private Sub Command10_Click()
      Dim I As Integer
      I = 1
      Do While Not R333.EOF
-          m_ID(I) = R333!id_num
+          M_ID(I) = R333!id_num
           M_ATIM(I) = R333!ATIM
           M_AJI(I) = R333!aji
      
@@ -8666,7 +8666,7 @@ Private Sub Command10_Click()
          metasx.Value = vbChecked
          
          
-         METASX_SE_TIM m, M_AJI(k), m_ID(k), False, 0
+         METASX_SE_TIM m, M_AJI(k), M_ID(k), False, 0
          Text1.Text = PAR1.find_parastat(0, "p", 0)
          
          DTPicker1.Value = Now
@@ -8748,9 +8748,9 @@ Dim qrl As String '                    : qrl = "https://mydataapidev.aade.gr/Tim
      
      
 '================================= DEBUGGING=========================
-     Dim m_ID As Long
+     Dim M_ID As Long
          PAR1.TDBGrid1.Col = 7
-       m_ID = Val(PAR1.TDBGrid1.Text)
+       M_ID = Val(PAR1.TDBGrid1.Text)
        
  
 'qrl = GGET_CVALUE("select QRURL FROM TIM WHERE ID_NUM=" + str(m_ID))
@@ -9188,7 +9188,7 @@ Private Sub cmdÃ¡∆_≈ ‘’_Click()
 116     DB.Execute "update MEM SET C1='" + CTIT + "'"
 
         Dim c    As String
-        Dim m_ID As Long
+        Dim M_ID As Long
 
         Dim mF   As String
 118     mF = GGET_CVALUE("select ISNULL(FORMA1,'C:\MERCVB\REPORTS\TIMOL1.RPT')  from PARASTAT WHERE EIDOS='" + Left(C1, 1) + "'")
@@ -9239,7 +9239,7 @@ Private Sub cmdÃ¡∆_≈ ‘’_Click()
     
         
 128         c = str(Val(mID(R!ATIM, 2, 6))) ' Replace(str(R!aji), ",", ".")
-130         m_ID = R!id_num
+130         M_ID = R!id_num
 132         Text1.Text = c
             Dim DUM As String
             Dim plir As String
@@ -12549,9 +12549,9 @@ qrl = InputBox("ÛÍ·Ì‹ÒÈÛÂ ÙÔ qrcode", " ")
 
 
 
-           Dim m_ID As Long
+           Dim M_ID As Long
          PAR1.TDBGrid1.Col = 7
-       m_ID = Val(PAR1.TDBGrid1.Text)
+       M_ID = Val(PAR1.TDBGrid1.Text)
 
 '"https://mydataapidev.aade.gr/TimologioQR/QRInfo?q=NziZ2b5egY41ooVijo%2fjtSMRj7CvuLB%2fxG1YnEyrsSdlsH7ef9ZcgJZCLIFhuHMUa6Cp8pQjpI4ErLYp4fpsmjaTE7asa34Phn2SIB5cM4c%3d"
 'https://mydataapidev.aade.gr/RegisterTransfer
@@ -12649,21 +12649,37 @@ Public Sub menuToTransport(parametros As Integer)
         c = Replace(PAR1.TDBGrid1.Text, ",", ".")
         
         
-           Dim m_ID As Long
+           Dim M_ID As Long
          PAR1.TDBGrid1.Col = 7
-       m_ID = Val(PAR1.TDBGrid1.Text)
+       M_ID = Val(PAR1.TDBGrid1.Text)
+
+'============================
+Dim oldval As String ' —¡‘¡Ÿ ‘«Õ ¡—◊… « ‘…Ã« Ã«Õ ‘’◊œÕ  ¡… ≈◊≈…  ¡‘…  —¡‘«Ã≈Õœ
+oldval = par11Value.Caption
+'par1da.Caption = M_ID
+'par1da.SHOW 1
+Dim NEWV As String
+NEWV = par11Value.Caption ' CARRIERAFM.Text + ";" + ARKYKL.Text + ";" + EIDMETAF.Text + ";" + SYSK.Text + ";" + NUMBER.Text
+PAR1.par11Value.Caption = oldval
+'afm=? split(newv,";")(0)
+'arkykl= split(newv,";")(1)  Í.Ô.Í
+'===========================
 
 Dim AFMEPIX As String
 AFMEPIX = GGET_CVALUE("SELECT TOP 1 AFMPEL FROM MEM ORDER BY ID")
+
+Dim NeoAFM As String
+NeoAFM = InputBox("¡÷Ã Ã≈‘¡÷œ—≈¡", "”’Õ«»Ÿ” ‘œ ƒ… œ Ã¡” " + AFMEPIX, AFMEPIX)
+
 
 
 
 
 Dim qrl As String:
 
-qrl = GGET_CVALUE("select QRURL FROM TIM WHERE ID_NUM=" + str(m_ID))
+qrl = GGET_CVALUE("select QRURL FROM TIM WHERE ID_NUM=" + str(M_ID))
 Dim AYTOK As String
-AYTOK = GGET_CVALUE("select AYTOK FROM TIM WHERE ID_NUM=" + str(m_ID))
+AYTOK = GGET_CVALUE("select AYTOK FROM TIM WHERE ID_NUM=" + str(M_ID))
 
 'qrl = "https://mydataapidev.aade.gr/TimologioQR/QRInfo?q=vZGdPC4qtv61lfj3tMcBWCVzle6HNmunsN6JjmX4e9gLqhLIIIUNGzIx6YzWdXmeg0fsTOtxriHc%2bCRo3shXRfuFVdEayG8L9Xt9%2fSH8HaE%3d"
 
@@ -12677,8 +12693,13 @@ TXML = TXML + "<transportDetail>"
 
 TXML = TXML + "<vehicleNumber>" + AYTOK + "</vehicleNumber>"
 
-Dim TYPOS As String: TYPOS = "7"
-TXML = TXML + "<transportType>" + TYPOS + "</transportType>"
+'Dim TYPOS As String: TYPOS = "7"
+
+Dim metaf As String
+metaf = InputBox("1 ÷ƒ◊ 2 ÷…◊ 3 –ÎÔﬂÔ 4 ‘Ò›ÌÔ 5 ¡ÂÒÔÎ‹ÌÔ 6 ÀÔÈ‹  7 ¢ÌÂı", " ", "2")
+
+
+TXML = TXML + "<transportType>" + metaf + "</transportType>"
 
 TXML = TXML + "<carrierVatNumber>" + AFMEPIX + "</carrierVatNumber>"
 
@@ -13147,15 +13168,15 @@ Private Sub GRIDPARTIDES_DblClick()
 
         Dim sql  As String
 130     Dim POSO As String: POSO = Grid1.TextMatrix(Grid1.row, f_p)
-        Dim m_ID As Long
+        Dim M_ID As Long
 132     If F_DIOR = 1 Then '·Ì ÒÔÍÂÈÙ·È „È· ‰ÈÔÒË˘ÛÁ ÍÒ·Ù·ÂÈ ÙÔ id_num ÙÁÚ ‰È¸ÒË˘ÛÁÚ
-134         m_ID = F_ID_NUM_DIOR
+134         M_ID = F_ID_NUM_DIOR
         Else
-136         m_ID = 0
+136         M_ID = 0
         End If
 
 138     sql = "INSERT INTO PARTIDES(EIDOSKPE,KOD,LOTNUMBER,HMEL,YPOLOIPO,POSOPOL,POSOAG,ID_NUM,HME,ATIM,SEIRA) VALUES "
-140     sql = sql + "('" + EIDOSKPE + "','" + Grid1.TextMatrix(Grid1.row, f_k) + "','" + M_PARTIDA + "','" + M_LHXH + "'," + POSO + "," + POSO + "," + POSO + "," + str(m_ID) + ",'" + cHME + "','" + ATIM + "'," + str(Grid1.row) + ")"
+140     sql = sql + "('" + EIDOSKPE + "','" + Grid1.TextMatrix(Grid1.row, f_k) + "','" + M_PARTIDA + "','" + M_LHXH + "'," + POSO + "," + POSO + "," + POSO + "," + str(M_ID) + ",'" + cHME + "','" + ATIM + "'," + str(Grid1.row) + ")"
    
 142     Gdb.Execute sql
 144     GRIDPARTIDES.columns(0).Locked = False
@@ -13174,7 +13195,7 @@ Private Sub GRIDPARTIDES_HeadClick(ByVal ColIndex As Integer)
    
         Dim a    As Long
         Dim ANS  As Integer
-        Dim m_ID As Long
+        Dim M_ID As Long
         Dim k    As Long
 
         ' to id to bazo sto telos
@@ -13184,13 +13205,13 @@ Private Sub GRIDPARTIDES_HeadClick(ByVal ColIndex As Integer)
         ' Exit Sub
         'If KeyCode = 46 Then  ' ·Ì ‰ÂÌ ÂÈÌ·È delete tote exit sub
 102     If PEL.Recordset("eidos") = "r" Then
-104         m_ID = Val(GRIDPARTIDES.Text)
+104         M_ID = Val(GRIDPARTIDES.Text)
 
 106         GRIDPARTIDES.Col = 0
 108         ANS = MsgBox("Õ· Û‚ÁÛÙÂﬂ Á  ·ÒÙﬂ‰· " + GRIDPARTIDES.Text, vbYesNo)
 
 110         If ANS = vbYes Then
-112             Gdb.Execute "delete from PARTIDES WHERE ID=" + str(m_ID), k
+112             Gdb.Execute "delete from PARTIDES WHERE ID=" + str(M_ID), k
                 Dim IID_NUM As Long
 114             If F_DIOR = 1 Then
 116                 IID_NUM = F_ID_NUM_DIOR
@@ -15564,7 +15585,7 @@ Private Sub GridPelaton_DblClick()
 End Sub
 
 Private Sub mmGridPelaton_DblClick(ByVal ask As Integer, _
-                                   ByVal m_ID As Long, _
+                                   ByVal M_ID As Long, _
                                    TIMES0XORIS1 As Integer, _
                                    mpar As Integer)
         'TIMES0XORIS1 =0  DEFAULT      1=◊Ÿ—…” ‘…Ã« ( ”≈ ƒ≈À‘…œ)
@@ -16053,16 +16074,16 @@ ORAPARAD.Value = re("ORAPARAD")
             ' EID.RecordSource = "select EGGTIM.* from EGGTIM  WHERE HME >= '" + Format(f_dat, "mm/dd/yyyy") + "' AND HME <= '" + Format(DateAdd("D", 1, f_dat), "mm/dd/yyyy") + "' and ATIM='" + f_matim + "' AND APOT=" + Str(Val(APOTH1)) + " order by PROOD_AJ"
             Dim m_tim As New ADODB.Recordset
             
-404         If m_ID > 0 Then ' ÿ¡◊ÕŸ Ã≈ ID
+404         If M_ID > 0 Then ' ÿ¡◊ÕŸ Ã≈ ID
                 Dim RTEST As New ADODB.Recordset
-406             RTEST.Open "SELECT COUNT(*) FROM EGGTIM WHERE ID_NUM=" + str(m_ID), Gdb, adOpenDynamic, adLockOptimistic
+406             RTEST.Open "SELECT COUNT(*) FROM EGGTIM WHERE ID_NUM=" + str(M_ID), Gdb, adOpenDynamic, adLockOptimistic
 408             If RTEST(0) > 0 Then
-410                 EID.RecordSource = "select E.EKPT2 AS EKPT22, E.*,T.*,E.EKPT AS EKPTOSH from EGGTIM E INNER JOIN TIM T ON E.ID_NUM=T.ID_NUM  WHERE E.ID_NUM=" + str(m_ID) + "  order by PROOD_AJ"
+410                 EID.RecordSource = "select E.EKPT2 AS EKPT22, E.*,T.*,E.EKPT AS EKPTOSH from EGGTIM E INNER JOIN TIM T ON E.ID_NUM=T.ID_NUM  WHERE E.ID_NUM=" + str(M_ID) + "  order by PROOD_AJ"
                 Else
 412                 EID.RecordSource = "select  EGGTIM.EKPT2 AS EKPT22,EGGTIM.*,EGGTIM.EKPT AS EKPTOSH from EGGTIM  WHERE HME >= '" + Format(f_dat, "mm/dd/yyyy") + "' AND HME <= '" + Format(DateAdd("D", 1, f_dat), "mm/dd/yyyy") + "' and ATIM='" + f_matim + "'  order by PROOD_AJ"
                 End If
 414             RTEST.Close
-416             m_tim.Open "select * from TIM WHERE ID_NUM=" + str(m_ID), Gdb, adOpenDynamic, adLockOptimistic
+416             m_tim.Open "select * from TIM WHERE ID_NUM=" + str(M_ID), Gdb, adOpenDynamic, adLockOptimistic
                  
             Else
 418             EID.RecordSource = "select EGGTIM.EKPT2 AS EKPT22,EGGTIM.*,EGGTIM.EKPT AS EKPTOSH from EGGTIM  WHERE HME >= '" + Format(f_dat, "mm/dd/yyyy") + "' AND HME <= '" + Format(DateAdd("D", 1, f_dat), "mm/dd/yyyy") + "' and ATIM='" + f_matim + "'  order by PROOD_AJ"
@@ -18672,10 +18693,10 @@ Sub PAR2SHOWING()
         '</EhHeader>
 
         ' Dim par2 As par2
-Dim m_ID As String
+Dim M_ID As String
 TDBGrid1.Col = 8
  TDBGrid1.Col = 9: ' M_ID = Left(TDBGrid1.Text, 8)
-m_ID = TDBGrid1.columns("ID_NUM")
+M_ID = TDBGrid1.columns("ID_NUM")
 
 
 
@@ -18700,7 +18721,7 @@ m_ID = TDBGrid1.columns("ID_NUM")
 
 
        Dim XX As String
-         XX = "select '-'+PEL.EPO,ATIM,HME as shme,AJI as ajia,PEL.EPA,PEL.DIE,PEL.AFM,PEL.KOD,PEL.EIDOS,TRP,SKOPOS,FORTOSH,ART,PROOR,PARAT,ART,B_N1,B_N2,SXETIKO,FPA1,FPA2,FPA3,FPA4,FPA6,FPA7,ID_NUM,ENTITYMARK,ORA   " & " from TIM LEFT join PEL on TIM.EIDOS=PEL.EIDOS AND TIM.KPE=PEL.KOD where ID_NUM=" + m_ID
+         XX = "select '-'+PEL.EPO,ATIM,HME as shme,AJI as ajia,PEL.EPA,PEL.DIE,PEL.AFM,PEL.KOD,PEL.EIDOS,TRP,SKOPOS,FORTOSH,ART,PROOR,PARAT,ART,B_N1,B_N2,SXETIKO,FPA1,FPA2,FPA3,FPA4,FPA6,FPA7,ID_NUM,ENTITYMARK,ORA   " & " from TIM LEFT join PEL on TIM.EIDOS=PEL.EIDOS AND TIM.KPE=PEL.KOD where ID_NUM=" + M_ID
 '        Else
 '         XX = "select '-'+PEL.EPO,ATIM,HME as shme,AJI as ajia,PEL.EPA,PEL.DIE,PEL.AFM,PEL.KOD,PEL.EIDOS,TRP,SKOPOS,FORTOSH,ART,PROOR,PARAT,ART,B_N1,B_N2,FPA1,FPA2,FPA3,FPA4,FPA6,FPA7,ID_NUM,ENTITYMARK,ORA   " & " from TIM LEFT join PEL on TIM.EIDOS=PEL.EIDOS AND TIM.KPE=PEL.KOD where " + synt + " and HME>='" + Format(D1, "mm/dd/yyyy") + "' and HME<'" + Format(d2, "mm/dd/yyyy") + "' order by HME,PEL.EPO;"
  '       End If
@@ -26200,7 +26221,7 @@ End Function
 
 Sub METASX_SE_TIM(ByVal mpar As Integer, _
                   ByVal cTel_poso As String, _
-                  ByVal m_ID As Long, _
+                  ByVal M_ID As Long, _
                   ByVal isAkyrotiko As Boolean, _
                   ByVal NORMALTIMES0XORIS1 As Integer)
         '===ÒÔÛÔ˜Á „È·ÙÈ ÂÓ·ÒÙ·Ù·È ·Ô ÙÔ TDBGRid1 poio record ÛÁÏ·‰Â¯·=====mkod,atim
@@ -26302,7 +26323,7 @@ Sub METASX_SE_TIM(ByVal mpar As Integer, _
         'Text2(0).SetFocus
      
         Dim RR As New ADODB.Recordset
-166     RR.Open "SELECT TOP 1 EIDOS,KPE,TRP,B_N1,B_N2,HME,EIDPAR,PARAT FROM TIM WHERE ID_NUM=" + str(m_ID), Gdb, adOpenDynamic, adLockOptimistic
+166     RR.Open "SELECT TOP 1 EIDOS,KPE,TRP,B_N1,B_N2,HME,EIDPAR,PARAT FROM TIM WHERE ID_NUM=" + str(M_ID), Gdb, adOpenDynamic, adLockOptimistic
      
 168     PEL.RecordSource = "select  *  from PEL where EIDOS='" + RR!EIDOS + "' and KOD='" + RR!KPE + "'" '  IN ( 'like '" + SameLetters(Text2(0).Text) + "%' order by KOD;"
 170     PEL.Refresh
@@ -26318,7 +26339,7 @@ Sub METASX_SE_TIM(ByVal mpar As Integer, _
      
 180     DTPicker1.Value = RR!hme
      
-182     F_ID_NUM_DIOR = m_ID
+182     F_ID_NUM_DIOR = M_ID
      
         'GridPelaton.Columns(0).Width = 6000
         'GridPelaton.Columns(0).DataField = "XX"                  'PAR1.METASX_SE_TIM m, C, m_ID, False
@@ -26328,10 +26349,10 @@ Sub METASX_SE_TIM(ByVal mpar As Integer, _
         
 184     If NORMALTIMES0XORIS1 = 1 Then
         
-186         mmGridPelaton_DblClick 2, m_ID, 1, 0
+186         mmGridPelaton_DblClick 2, M_ID, 1, 0
         Else
         
-188         mmGridPelaton_DblClick 2, m_ID, 0, mpar
+188         mmGridPelaton_DblClick 2, M_ID, 0, mpar
         End If
 
 190     parat.Text = CNull(RR!parat)
@@ -27919,12 +27940,12 @@ Public Sub menu_ektyp_par(ByVal Ektyp1Email2 As Integer)
         c = Replace(PAR1.TDBGrid1.Text, ",", ".")
         
         
-           Dim m_ID As Long
+           Dim M_ID As Long
          PAR1.TDBGrid1.Col = 7
-       m_ID = Val(PAR1.TDBGrid1.Text)
+       M_ID = Val(PAR1.TDBGrid1.Text)
         
         
-        PAR1.METASX_SE_TIM 99, c, m_ID, False, 0
+        PAR1.METASX_SE_TIM 99, c, M_ID, False, 0
         ' PAR1.METASX_SE_TIM 99, C, 0, False
 
         ' 100     PAR1.diortosis
@@ -27984,7 +28005,7 @@ If DUM = "REGISTERED" Then
 ElseIf DUM = "IN_TRANSIT" Then
    DUM = "”≈ Ã≈‘¡÷œ—¡ (IN_TRANSIT)"
 ElseIf DUM = "DELIVERED_BY_CARRIER" Then
-   DUM = "–¡—≈À«÷»« (DELIVERED_BY_CARRIER)"
+   DUM = "–¡—¡ƒœ»« ≈ (DELIVERED_BY_CARRIER)"
 Else
 
 End If
@@ -28002,13 +28023,13 @@ Public Sub menuParadosis()
 
 Dim qrl As String: qrl = "https://mydataapidev.aade.gr/TimologioQR/QRInfo?q=vZGdPC4qtv61lfj3tMcBWCVzle6HNmunsN6JjmX4e9gLqhLIIIUNGzIx6YzWdXmeg0fsTOtxriHc%2bCRo3shXRfuFVdEayG8L9Xt9%2fSH8HaE%3d"
 
-           Dim m_ID As Long
+           Dim M_ID As Long
          PAR1.TDBGrid1.Col = 7
-       m_ID = Val(PAR1.TDBGrid1.Text)
+       M_ID = Val(PAR1.TDBGrid1.Text)
 
 '"https://mydataapidev.aade.gr/TimologioQR/QRInfo?q=NziZ2b5egY41ooVijo%2fjtSMRj7CvuLB%2fxG1YnEyrsSdlsH7ef9ZcgJZCLIFhuHMUa6Cp8pQjpI4ErLYp4fpsmjaTE7asa34Phn2SIB5cM4c%3d"
 'https://mydataapidev.aade.gr/RegisterTransfer
-qrl = GGET_CVALUE("select QRURL FROM TIM WHERE ID_NUM=" + str(m_ID))
+qrl = GGET_CVALUE("select QRURL FROM TIM WHERE ID_NUM=" + str(M_ID))
 'https://mydatapi.aade.gr/myDATA/ConfirmDeliveryOutcome
 Dim TXML As String
 TXML = "<?xml version=""1.0"" encoding=""utf-8""?>"   'qrUrl,outcome"
