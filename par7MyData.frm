@@ -842,7 +842,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   208404481
+      Format          =   174063617
       CurrentDate     =   36494
    End
    Begin MSComCtl2.DTPicker APO 
@@ -854,7 +854,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   2990
       _ExtentY        =   661
       _Version        =   393216
-      Format          =   208404481
+      Format          =   174063617
       CurrentDate     =   36494
    End
    Begin TrueOleDBGrid80.TDBGrid TDBGrid2 
@@ -1211,6 +1211,7 @@ Begin VB.Form Par7MyData
       _ExtentX        =   21458
       _ExtentY        =   1720
       _Version        =   393217
+      Enabled         =   -1  'True
       TextRTF         =   $"par7MyData.frx":005E
    End
    Begin MSComctlLib.ImageList ImageList1 
@@ -1790,12 +1791,12 @@ Private Sub update2_sql_from_dbf(arxeio As String, SQLQ As String)
 104     sql.Open conSQL
         'SET DBF=DATA.Open conDBF
 
-106     Data1.DatabaseName = "C:\LAGEURO"   'Text1.Text
+106     DATA1.DatabaseName = "C:\LAGEURO"   'Text1.Text
 
-108     Data1.RecordSource = arxeio
-110     Data1.Refresh
+108     DATA1.RecordSource = arxeio
+110     DATA1.Refresh
 
-112     Set rDBF = Data1.Recordset
+112     Set rDBF = DATA1.Recordset
 
         'Label1.Caption = arxeio + " " + Format(rDBF.RecordCount, "######")
         'sql.Execute "DELETE FROM " + arxeio
@@ -3529,7 +3530,7 @@ Private Sub cmdSendTest_Click()
         Exit Sub
 
 errlbl:
-134     Debug.Print Err.Number
+134     Debug.Print Err.NUMBER
 136     Debug.Print Err.Description
 
 138     MsgBox "error---------"
@@ -4614,8 +4615,8 @@ Public Function SendConfirm(ByVal TXML As String, TIMOL As String) As String
 142     FileCopy mfile, "C:\" + F_TXTFILES + "\apantSendCANC.XML"
     
         Dim MARK2 As String
-    
-144     READ_CANCEL v, MARK2
+        READ_global v, MARK2, "ResponseDoc/response", "deliveryOutcomeMark"
+144    ' READ_CANCEL v, MARK2
 
         '  400001829337674
 
@@ -4633,7 +4634,7 @@ CANCEL_INVOICE_Err:
 
 End Function
 
-Private Sub ENARXI2APOSTOLIS(ByVal carrierAFM As String, _
+Private Sub ENARXI2APOSTOLIS(ByVal CARRIERAFM As String, _
                              ByVal qrl As String, _
                              ByVal ark As String)
 
@@ -4655,7 +4656,7 @@ Private Sub ENARXI2APOSTOLIS(ByVal carrierAFM As String, _
 
     TXML = TXML + "<transportType>" + TYPOS + "</transportType>"
 
-    TXML = TXML + "<carrierVatNumber>" + carrierAFM + "</carrierVatNumber>"
+    TXML = TXML + "<carrierVatNumber>" + CARRIERAFM + "</carrierVatNumber>"
 
     Dim LoN, LAT As String
 
@@ -4786,12 +4787,17 @@ Public Function ENARXIAPOS(ByVal TXML As String, TIMOL As String) As String
 142     FileCopy mfile, "C:\" + F_TXTFILES + "\apantSendCANC.XML"
     
         Dim MARK2 As String
-    
-144     READ_CANCEL v, MARK2
+        ' READ_global v, MARK2, "ResponseDoc/response", "TransferMark"
+144     'READ_CANCEL v, MARK2
 
         '  400001829337674
 
-146     ENARXIAPOS = MARK2
+146     READ_global v, MARK2, "ResponseDoc/response", "TransferMark"
+
+
+
+
+ENARXIAPOS = MARK2
 
         '<EhFooter>
         Exit Function
@@ -5497,6 +5503,93 @@ CANCEL_INVOICE_Err:
         '</EhFooter>
 
 End Function
+
+Sub READ_global(ByVal v As String, ByRef MARK As String, mSelectNodes, markname) ' "ResponseDoc/response") "cancellationMark")
+
+        '=========================================
+        '<EhHeader>
+        On Error GoTo READ_CANCEL_Err
+
+        '</EhHeader>
+        Dim C1, c2, c3, c4, SXOLIA As String
+
+        Dim objxml As New MSXML2.DOMDocument
+
+100     objxml.async = True
+102     objxml.loadXML v
+
+        ' TO IDIO DIABAZEI APO ARXEIO  =>     objxml.Load ("C:\"+F_TXTFILES+"\apantSendCANC.xml")
+        Dim nLathosApost As Long
+
+104     nLathosApost = 0
+
+        Dim nApost As Long
+
+106     nApost = 0
+    
+        Dim nodeList As IXMLDOMNodeList
+
+        Dim Node     As IXMLDOMNode
+
+108     Set nodeList = objxml.SelectNodes(mSelectNodes)  ' "ResponseDoc/response")
+
+110     For Each Node In nodeList
+
+            Dim xmlNode As IXMLDOMNode
+
+            ' Dim xml2Node As IXMLDOMNode
+            ' Dim xml3Node As IXMLDOMNode
+112         If Node.hasChildNodes Then
+114             C1 = "": c2 = "": c3 = ""
+
+116             For Each xmlNode In Node.childNodes
+
+118                 If UCase(xmlNode.nodeName) = UCase(markname) Then
+120                     C1 = xmlNode.Text
+
+                        Exit For
+                 
+                    End If
+                    
+                    '<statusCode>Success</statusCode>
+                    
+                    If xmlNode.nodeName = "errors" Then 'statusCode" Then
+                        If xmlNode.hasChildNodes Then
+
+                            Dim Node2 As IXMLDOMNode
+
+                            For Each Node2 In xmlNode.childNodes
+
+                                If Node2.nodeName = "error" Then MsgBox Node2.Text
+                               
+                            Next
+                               
+                        End If
+                 
+                    End If
+
+122             Next xmlNode
+
+            End If
+
+        Next
+
+124     MARK = C1
+
+        '<EhFooter>
+        Exit Sub
+
+READ_CANCEL_Err:
+        MsgBox Err.Description & vbCrLf & "in ADOMERCNEW.Par7MyData.READ_CANCEL " & "at line " & Erl, vbExclamation + vbOKOnly, "Application Error"
+
+        Resume Next
+
+        '</EhFooter>
+
+End Sub
+
+
+
 
 Sub READ_CANCEL(ByVal v As String, ByRef MARK As String)
 
@@ -12803,12 +12896,12 @@ Private Sub update_sql_from_dbf(arxeio As String)
         
         '  On Error GoTo 0
 
-108     Data1.DatabaseName = "C:\LAGEURO" ' Text1.Text
+108     DATA1.DatabaseName = "C:\LAGEURO" ' Text1.Text
 
-110     Data1.RecordSource = "SELECT * FROM PEL WHERE EIDOS='e' ORDER BY KOD DESC"
-112     Data1.Refresh
+110     DATA1.RecordSource = "SELECT * FROM PEL WHERE EIDOS='e' ORDER BY KOD DESC"
+112     DATA1.Refresh
 
-114     Set rDBF = Data1.Recordset
+114     Set rDBF = DATA1.Recordset
 
 116     Label1.Caption = arxeio + " " + Format(rDBF.RecordCount, "######")
         ' sql.Execute "DELETE FROM " + arxeio
